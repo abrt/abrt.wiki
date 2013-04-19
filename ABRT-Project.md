@@ -1,5 +1,5 @@
 1. [Overview](Overview)
-2. [Architecture](Architecture)
+2. [Architecture](http://jmoskovc.fedorapeople.org/abrtarch.html)
 3. Planned Features
 4. Configuration
 5. Information for developers
