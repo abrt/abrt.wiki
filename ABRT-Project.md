@@ -3,3 +3,4 @@
 3. Planned Features
 4. Configuration
 5. Information for developers
+  - [Problems DBus API](http://jfilak.fedorapeople.org/ProblemsAPI/)
