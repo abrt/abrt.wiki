@@ -143,33 +143,4 @@ To create a private bugzilla ticket, you have to specify the list of groups to r
 
 | group name | group ID to use in the settings |
 | ---------- |:-------------------------------:|
-|Acer Confidential Group |group_94 | 
-|Adaptec Confidential Group |group_147 |
-|Amazon Confidential Group 	|group_76 | 
-|AMD Confidential Group |group_68 | 
-|ATI Confidential Group |group_144 |
-|Broadcom Confidential Group |group_146 |
-|EMC Confidential Group |group_106 |
-|Emulex Confidential Group |group_150 |
-|Fujitsu Confidential Group |group_50 | 
-|Hitachi Confidential Group |group_83 | 
-|HP Confidential Group |group_21 | 
-|HPC Solution Confidential (internal) |group_183 |
-|LSI Confidential Group |group_148 |
-|Microsoft Confidential Group |group_249 |
-|NetApp Confidential Group |group_108 |
-|Nokia Siemens Confidential Group |group_119 |
-|Nvidia Confidential Group |group_145 |
 |Private Group (Bug is not viewable by public) |group_218 |
-|Qlogic Confidential Group |group_149 |
-|Red Hat Beta Program |group_15 | 
-|Red Hat Development (internal) |group_12 | 
-|Red Hat Directory and Security (internal) |group_80 | 
-|Red Hat Employee (internal) |group_161 |
-|Red Hat Enterprise Linux Public Beta |group_44 | 
-|Red Hat Network Engineering (internal) |group_22 | 
-|Red Hat Sustaining Engineering (internal) |group_48 | 
-|RHEV Product Group |group_215 |
-|Sun Confidential Group |group_93 | 
-|Unisys Confidential Group |group_74 | 
-|VMware Confidential Group |group_121 |
