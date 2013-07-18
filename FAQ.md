@@ -139,8 +139,8 @@ EVENT=collect_syslog
 ```
 
 ## Creating private bugzilla tickets:
-To create a private bugzilla ticket, you have to specify the list of groups to restrict the access to. The tricky part is that it has to be the internal id of the group from bugzilla database. The list is not that easy to get, so to ease the pain, here it is:
+To create a private bugzilla ticket, you have to specify the list of groups to restrict the access to. The tricky part is that it has to be the internal id of the group from bugzilla database. To ease the pain, here is the list of the private group ids for supported bugzillas:
 
-| group name | group ID to use in the settings |
-| ---------- |:-------------------------------:|
-|Private Group (Bug is not viewable by public) |group_218 |
+|Bugzilla server| group name | group ID to use in the settings |
+| ---------- | ---------- |:-------------------------------:|
+|http://bugzilla.redhat.com|Private Group (Bug is not viewable by public) |group_218 |
