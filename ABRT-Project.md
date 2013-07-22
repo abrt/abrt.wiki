@@ -5,3 +5,4 @@
 5. Information for developers
   - [Problems DBus API](http://jfilak.fedorapeople.org/ProblemsAPI/)
   - [Python API](http://rmarko.fedorapeople.org/abrt-python/)
+  - [Exploitability analysis] (https://github.com/abrt/abrt/wiki/Exploitability-analysis)
