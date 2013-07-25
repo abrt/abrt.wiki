@@ -143,4 +143,4 @@ To create a private bugzilla ticket, you have to specify the list of groups to r
 
 |Bugzilla server| group name | group ID to use in the settings |
 | ---------- | ---------- |:-------------------------------:|
-|http://bugzilla.redhat.com|Private Group (Bug is not viewable by public) |group_218 |
+|http://bugzilla.redhat.com|Private Group (Bug is not viewable by public) |private |
