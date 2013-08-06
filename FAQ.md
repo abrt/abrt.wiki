@@ -144,3 +144,10 @@ To create a private bugzilla ticket, you have to specify the list of groups to r
 |Bugzilla server| group name | group ID to use in the settings |
 | ---------- | ---------- |:-------------------------------:|
 |http://bugzilla.redhat.com|Private Group (Bug is not viewable by public) |private |
+
+## Screencasting
+To enable screencasting in abrt you have to install fros package with plugin matching your desktop environment. Currently (2013-08-06) there are only 2 plugins available: fros-gnome and fros-recordmydesktop. Gnome plugin works only with G3 recordmydesktop should work with the most of other desktop environments. To install the plugin run one of the following commands (depends on your DE)
+
+`# yum install fros-gnome`
+
+`# yum install fros-recordmydesktop`
