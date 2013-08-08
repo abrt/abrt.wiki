@@ -6,3 +6,4 @@
   - [Problems DBus API](http://jfilak.fedorapeople.org/ProblemsAPI/)
   - [Python API](http://rmarko.fedorapeople.org/abrt-python/)
   - [Exploitability analysis] (https://github.com/abrt/abrt/wiki/Exploitability-analysis)
+  - [Testsuite](https://github.com/abrt/abrt/blob/master/tests/helpers/docs/index.rst)
