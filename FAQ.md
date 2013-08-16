@@ -63,6 +63,8 @@
  - Common reasons include:
    - proprietary kernel module was loaded (P flag)
    - previous kernel error (kerneloops) occurred (D flag).
+   - previous kernel warning (GW flags).
+ - Both cases D flag and GW flags mean that kernel data structures may be corrupted. Therefore the current error is not necessary a real error, it could be a random consequence of the previous error.
  - To get rid of the tainted kernel, you need to reboot your machine or stop
  loading proprietary modules.
 
