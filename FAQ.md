@@ -139,6 +139,8 @@ EVENT=collect_syslog
         base_executable=${executable##*/} &&
         grep -F -e "$base_executable" /var/log/messages | tail -999 >syslog
 ```
+## Reports with restricted access:
+ABRT can create the reports with restricted access which means the access to the report is limited to a group of trusted people. Please note that the restriction differs between various bug trackers and even if you mark something as restricted it still can leak to public, so if you not sure, then don't report anything!
 
 ## Creating private bugzilla tickets:
 To create a private bugzilla ticket, you have to specify the list of groups to restrict the access to. The tricky part is that it has to be the internal id of the group from bugzilla database. To ease the pain, here is the list of the private group ids for supported bugzillas:
