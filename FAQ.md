@@ -155,3 +155,10 @@ To enable screencasting in abrt you have to install fros package with plugin mat
 `# yum install fros-gnome`
 
 `# yum install fros-recordmydesktop`
+
+## Change Bugzilla bug formatting according to component
+ABRT allows package maintainers to override default Bugzilla bug formatting for their packages by providing a component specific Bugzilla bug format template file. The file must be structured according [[these rules|https://github.com/abrt/libreport/wiki/Bugzilla-bugs-formatting]] and must be stored in 
+- /etc/libreport/plugins/bugzilla_format_`$component`.conf for initial bug formatting and
+- /etc/libreport/plugins/bugzilla_formatdup_`$component`.conf for additional bug comments
+
+Since the template files references ABRT problem elements, you would probably want to know which problem elements are available and what they mean. [[Check this page to get list of all problem elements with their description|http://rmarko.fedorapeople.org/abrt-python/properties.html]]
