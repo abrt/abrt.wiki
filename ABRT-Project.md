@@ -1,7 +1,7 @@
 1. [Overview](Overview)
 2. [Architecture](http://jmoskovc.fedorapeople.org/abrtarch.html)
 3. Planned Features
-4. Configuration
+4. [Configuration](Configuration)
 5. Information for developers
   - [Problems DBus API](http://jfilak.fedorapeople.org/ProblemsAPI/)
   - [Python API](http://rmarko.fedorapeople.org/abrt-python/)
