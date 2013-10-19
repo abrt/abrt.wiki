@@ -90,7 +90,7 @@ can't start the automatic reporting from a foreign problem notification.
 
 # Automatic sensitive data filtering
 ABRT keeps the global list of 'sensitive words' in '''/etc/libreport/forbidden_words.conf''' so in order to change this list for all user admin has to edit this file.  
-There is also per-user list in '''$HOME/.abrt/settings/forbidden_words.conf''' (doesn't exist by default, so user has to create it). The format of the file is one word per line. Wildcards are NOT supported
+There is also per-user list in '''$HOME/.config/abrt/settings/forbidden_words.conf''' (doesn't exist by default, so user has to create it). The format of the file is one word per line. Wildcards are NOT supported
 
 # Adjusting plugin configuration
 ABRT reports problems to various destinations. Almost every reporting destination require some configuration. For instance, Bugzilla requires login and password and URL to an instance of the Bugzilla service. Some configuration details can have default values (e.g. Bugzilla's URL) but others don't have sensible defaults (e.g. login).
