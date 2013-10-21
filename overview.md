@@ -91,6 +91,61 @@ Then, if it's the first time, it will ask for credentials to the RH support port
 <div>
 <img src="http://jmoskovc.fedorapeople.org/wizard-filling-rht-credentials.png" width="600" height="400">
 </div>
+
+
+<div id="problem-browser">
+<h3>Problems browser</h3>
+<br />
+ABRT also provides a GUI application which allows users to browse detected problems. The GUI shows to users additional information about a problem such date of detection, number of occurrences, version, URL to a report and short solution text if available.
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/kerneloops.png" width="600" height="400">
+</div>
+<p>This figure shows a not reported kernel oops problem detect in system logs.</p>
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/ccpp-duplicate-found.png" width="600" height="400">
+</div>
+<p>This figure shows a reported binary crash (C/C++) problem.</p>
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/ccpp-vlc-not-reportable.png" width="600" height="400">
+</div>
+<p>This figure shows a crash of VLC which is not reportable to Red Hat Bugzilla.</p>
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/koops-from-vmcore.png" width="600" height="400">
+</div>
+<p>This figure shows a not reported kernel oops problem obtained from VMCore.</p>
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/java-not-reported.png" width="600" height="400">
+</div>
+<p>This figure shows an uncaught Java exception problem detected by JVM.</p>
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/python-as-root.png" width="600" height="400">
+</div>
+<p>This figure shows an uncaught Python exception problem detected by Python uncaught exception handler.</p>
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/ruby-not-reported.png" width="600" height="400">
+</div>
+<p>This figure shows an uncaught Ruby exception problem detected by Ruby uncaught exception handler.</p>
+<br />
+<br />
+<div>
+<img src="http://jfilak.fedorapeople.org/media/xorg-from-var-log-xorg0log.png" width="600" height="400">
+</div>
+<p>This figure shows a Xorg Server problem detect in Xorg logs.</p>
+          
 <div id="cli-desc">
 <h3> CLI </h3>
 When crash is detected on a headless server abrtd sends an email to <i>root@localhost</i> <br />
