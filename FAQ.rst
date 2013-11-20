@@ -1,8 +1,8 @@
 Frequently Asked Questions
 ==========================
 
-Where ABRT stores the crashes?
-------------------------------
+Where does ABRT store the crashes?
+----------------------------------
 
 - ``/var/tmp/abrt``
 - Prior to Fedora 18 these were stored in ``/var/spool/abrt``
