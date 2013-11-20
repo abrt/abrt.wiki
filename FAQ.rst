@@ -138,7 +138,7 @@ The commands will execute with the current directory set to the problem
 directory (e.g: /var/spool/abrt/ccpp-2012-05-17-14:55:15-31664)
 
 If you need to collect the data at the time of the crash you need to
-create a hook that will be run as a '''post-create''' event.
+create a hook that will be run as a ``post-create`` event.
 
 **WARNING: post-create events are run with root privileges!**
 
