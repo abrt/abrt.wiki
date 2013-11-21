@@ -1,7 +1,3 @@
-
-ABRT Project
-============
-
 1. [[Overview]]
 2. [[Architecture|http://jmoskovc.fedorapeople.org/abrtarch.html]]
 3. Planned Features
