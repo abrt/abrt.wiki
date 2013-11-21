@@ -221,8 +221,10 @@ format::
     the literal text line to be added to Bugzilla comment. Can be empty.
 
 Summary format is a line of text, where ``%element%`` is replaced by text
-element's content, and ``[[...%element%...]]`` block is used only if
-``%element%`` exists. ``[[...]]`` blocks can nest.
+element's content, and ``'[[...%element%...]]`` block is used only if
+``%element%`` exists. ``'[[...]]`` blocks can nest.
+
+.. # Please note the quote in '[[ - it's needed to escape the GH wiki link.
 
 Sections can be:
 
