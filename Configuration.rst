@@ -211,7 +211,7 @@ Bugzilla plugin output configuration
 ====================================
 
 Bugzilla reporter plugin accepts the -F option (default:
-``/etc/libreport/plugins/bugzilla\_format.conf``), which allows user to modify
+``/etc/libreport/plugins/bugzilla_format.conf``), which allows user to modify
 the contents of the newly created bugs. Lines in this file have the following
 format::
 
@@ -289,3 +289,9 @@ empty line between *Version-Release number of selected component* and
 *Additional info* sections, which will result in these two sections
 having no empty line between them in newly created bug's description
 too.
+
+Default configuration files
+---------------------------
+
+- initial bug formatting: https://github.com/abrt/libreport/blob/master/src/plugins/bugzilla_format.conf
+- additional bug comments formatting: https://github.com/abrt/libreport/blob/master/src/plugins/bugzilla_formatdup.conf
