@@ -68,42 +68,42 @@ Autoreporting
 Desktop Session Autoreporting
 -----------------------------
 
-If the desktop session autoreporting feature is enabled abrt-applet
-automatically sends an ureport with user's problem immediately after its
-detection. The ureport is send through execution of report\_uReport event.
-Each event run requires a writable dump directory and in order to make
-reporting more automatic, abrt-applet steals problem's directory without
-asking the user. If the uReport server (ABRT server, FAF server, Problem
-Tracker) knows the problem, abrt-applet lets user to ignore the problem,
-open the problem in the GUI or show problem's web page. If the problem is
-unknown, abrt-applet notifies the user and the user can either start
-reporting process as usual or ignore the problem.
+With the desktop session autoreporting enabled, ABRT automatically uploads
+uReport_ for user problems immediately upon their detection. If the uReport
+server (FAF_) knows the reported problem, the server provides additional
+information about the problem and ABRT informs the user that the detected
+problem is known via a notification bubble. The notification bubble offers
+showing the problem's web page, opening the problem in the ABRT GUI or simply
+ignoring the problem. If the problem is unknown, ABRT shows a notification
+bubble and the user can either start reporting process as usual or ignore the
+problem.
 
-When report\_uReport fails and Network Manager's state is not one of the
-connected states (*NM\_STATE\_CONNECTED\_LOCAL*, *NM\_STATE\_CONNECTED\_SITE*,
-*NM\_STATE\_CONNECTED\_GLOBAL*), abrt-applet pushes the problem to a deferred
-queue. Once the Network Manager announces that its state was changed to one of
-the connected states, the deferred queue will be processed. The deferred queue
-is destroyed when abrt-applet exits.
+With the autoreporting disabled, ABRT uploads an uReport_ for the
+detected problem after click on *"Report" button* in the notification bubble. If
+the detected problem is not known on the uReport server, ABRT starts 
+reporting as usual. Otherwise, the same notification bubble as described in the
+1st paragraph is displayed.
 
-If the feature is not enabled abrt-applet sends an ureport on user's
-requests. The user can request the reporting from a notification shown by
-abrt-applet. There are two more possible request on the notification.  User
-can either ignore the problem or start the automatic reporting. As was
-described above, the event run requires a writable dump directory therefore
-abrt-applet steals problem's directory. The start automatic reporting request
-enables the autoreporting and processes the problem in the way of automatic
-reporting.
+.. _uReport: https://github.com/abrt/faf/wiki/uReport
+.. _FAF: https://github.com/abrt/faf/wiki
 
-In this configuration, if a problem is unknown or report\_uReport event fails
-regardless on Network Manager's state, abrt-applet starts reporting as
-usual.
+Event though ABRT notifies problems of other users, it never uploads 
+uReports for these problems automatically. The other user's problems are always
+processed in the way of processing problems with the autorepoting disabled, 
+which is described in the 2nd paragraph.
 
-The foreign problems are never reported automatically even if the
-autoreporting is enabled. The foreign problems are always processed in the
-way of processing problems with the autorepoting disabled which is described
-few paragraphs above. There is small difference in notifications, users
-can't start the automatic reporting from a foreign problem notification.
+In case of unavailable network, ABRT will postpone notification of the detected
+problems until the network becomes available again. The list of postponed
+problems will be held only for a single user desktop session. The postponed
+problems may not be notified at all, if the network won't become available
+during the desktop session's lifetime.
+
+Uploading uReports requires a writeable problem directory and in order to make
+the reporting more automatic and less confusing, ABRT might move the problem
+directory from the system dump location (usually ``/var/tmp/abrt/`` directory) to
+``$HOME/.cache/abrt/spool/`` directory without asking the user for a permission to do
+so. However, ABRT moves the directories only if the user has no rights for writing
+to the system dump location
 
 Automatic sensitive data filtering
 ==================================
