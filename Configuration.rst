@@ -84,9 +84,6 @@ the detected problem is not known on the uReport server, ABRT starts
 reporting as usual. Otherwise, the same notification bubble as described in the
 1st paragraph is displayed.
 
-.. _uReport: https://github.com/abrt/faf/wiki/uReport
-.. _FAF: https://github.com/abrt/faf/wiki
-
 Event though ABRT notifies problems of other users, it never uploads 
 uReports for these problems automatically. The other user's problems are always
 processed in the way of processing problems with the autorepoting disabled, 
@@ -125,6 +122,39 @@ The last but the most inconvenient way is to manually edit file:
 and add there the following line:\
 
   AutoreportingEnabled = yes
+
+System Autoreporting
+--------------------
+
+ABRT can be configured to submit an uReport_ for each detected problems to the
+uReport server (FAF_) immediately upon their detection. The server provides
+the following information about the submitted problem:
+
+- URLs to existing bug reports (Bugzilla bugs)
+- short description text
+
+System Autoreporting can be enabled by issuing the following command:
+
+  abrt-auto-reporting enabled
+
+or via Augeas_:
+
+  augtool set /files/etc/abrt/abrt.conf/AutoreportingEnabled yes
+
+or by adding the following line:
+
+  AutoreportingEnabled yes
+
+into file:
+
+  ``/etc/abrt/abrt.conf``
+
+When System Autoreporting is enabled, Desktop Session Autoreporting is enabled
+too.
+
+.. _uReport: https://github.com/abrt/faf/wiki/uReport
+.. _FAF: https://github.com/abrt/faf/wiki
+.. _Augeas: http://augeas.net/
 
 Automatic sensitive data filtering
 ==================================
