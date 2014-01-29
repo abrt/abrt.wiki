@@ -147,7 +147,7 @@ or by adding the following line:
 
 into file:
 
-  ``/etc/abrt/abrt.conf``
+  /etc/abrt/abrt.conf
 
 When System Autoreporting is enabled, Desktop Session Autoreporting is enabled
 too.
@@ -165,6 +165,20 @@ all users, system administrator has to edit this file.  There is also per-user
 list in ``$HOME/.config/abrt/settings/forbidden_words.conf`` (doesn't exist
 by default, so user has to create it). The format of the file is one word per
 line. Wildcards are **NOT** supported.
+
+The forbidden words are sometimes a part of other words and these are usually
+not deemed as sensitive information. Offering such false positive
+sensitive words for review by user makes the process of removing sensitive
+data from reports hard and the real sensitive data may be missed. Therefore, ABRT
+has another list of words that are never considered as sensitive information.
+The list contains common words consisting from *the sensitive words*. The global
+list of *ignored words* is kept in file:
+
+  /etc/libreport/ignored_words.conf
+
+And the per-user list is in file:
+
+  /etc/libreport/ignored_words.conf
 
 Adjusting plugin configuration
 ==============================
