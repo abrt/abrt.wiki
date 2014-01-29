@@ -105,6 +105,27 @@ directory from the system dump location (usually ``/var/tmp/abrt/`` directory) t
 so. However, ABRT moves the directories only if the user has no rights for writing
 to the system dump location
 
+The Desktop Autoreporting can be enabled in various ways. The easiest way is to answer
+**Yes** in a dialogue asking for *enabling automatically submitted crash reports* which
+appears after click on *"Report" button* in the notification bubble. The second way is
+to open application:
+  Automatic Bug Reporting Tool
+open the application menu and click on the following option:
+
+  ABRT Configuration
+
+and turn on option: 
+
+  Automatically send uReport
+
+The last but the most inconvenient way is to manually edit file:
+
+  $HOME/.config/abrt/settings/abrt-applet.conf
+
+and add there the following line:\
+
+  AutoreportingEnabled = yes
+
 Automatic sensitive data filtering
 ==================================
 
