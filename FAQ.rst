@@ -229,3 +229,7 @@ Since the template files references ABRT problem elements, you would
 probably want to know which problem elements are available and what they
 mean. [[Check this page to get list of all problem elements with their
 description|http://rmarko.fedorapeople.org/abrt-python/properties.html]].
+
+Tainted oopses in FAF
+---------------------
+FAF collects tainted oopses because each received oops is forwarded to http://oops.kernel.org/ and kernel people want to see **every** oops and **not only untainted** ones.
