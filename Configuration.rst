@@ -196,7 +196,9 @@ consist of key/value pairs.
 The event text configuration can be stored in one of these files:
 
 - ``/etc/libreport/events/somename.conf`` - for system scope configuration
-- ``$XDG_CACHE_HOME/abrt/events/somename.conf`` - for user scope configuration
+- ``$XDG_CACHE_HOME/abrt/events/somename.conf`` - for user scope configuration [XDG_]
+
+.. _XDG: http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html
 
 These files are the bare minimum necessary for running events on the
 problem directories. ABRT GUI and CLI tools will read configuration data
