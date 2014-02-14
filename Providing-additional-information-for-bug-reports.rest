@@ -10,6 +10,6 @@ Solution overview
 
 ABRT FAF plugin gets a new configuration option 'Add me to CC List of already reported bugs'. This option is enabled by default, however, ABRT never asks user neither for Bugzilla login nor for Bugzilla password. If user wants to be added to CC List, he must configure ABRT Bugzilla plugin.
 
-ABRT must not ask users for those information because communication with FAF server runs in the background (Autoreporting_) and it implies unexpected modal dialogues asking for login and password into Bugzilla. 
+ABRT must not ask users for providing Bugzilla credentials because the communication with FAF server runs in background (Autoreporting_) and it implies unexpected modal dialogues asking for login and password for Bugzilla.
 
 .. _Autoreporting : https://github.com/abrt/abrt/wiki/Configuration#wiki-autoreporting
