@@ -1,0 +1,15 @@
+Since ABRT has started using FAF as the first instance of a bug report destination ABRT stopped forcing users to add duplicate comments and adding their logins into CC List of duplicate bugs. This efficiently means that a bug's reporter is the only contact who can provide additional info if required. Unfortunately, the users reporting via ABRT are too often unresponsive, thus the usage of FAF increased the rate of the unresolvable ABRT reports.
+
+Discussion
+----------
+
+There are two known possible solutions. The first one is to enhance ABRT to add user to CC List of bugzilla bug returned by FAF. The second possible solution is to enhance FAF to became a new point of user-developer interaction. Event though, the latter one looks very interesting, we have decided to implement the first one. We (developers, testers, reporters) do not need a new bug tracking tool, we just need a tool which is fast when searching, provides statistics and allows users to report a crash without necessity to register in Bugzilla.
+
+Solution overview
+-----------------
+
+ABRT FAF plugin gets a new configuration option 'Add me to CC List of already reported bugs'. This option is enabled by default, however, ABRT never asks user neither for Bugzilla login nor for Bugzilla password. If user wants to be added to CC List, he must configure ABRT Bugzilla plugin.
+
+ABRT must not ask users for those information because communication with FAF server runs in the background (Autoreporting_) and it implies unexpected modal dialogues asking for login and password into Bugzilla. 
+
+.. _Autoreporting : https://github.com/abrt/abrt/wiki/Configuration#wiki-autoreporting
