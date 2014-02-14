@@ -1,4 +1,4 @@
-Since ABRT has started using FAF as the first instance of a bug report destination, ABRT no longer forces users to add duplicate comments and adding their logins into CC List of duplicate bugs. This efficiently means that a bug's reporter is the only contact who can provide additional info if required. Unfortunately, the users reporting via ABRT are too often unresponsive, thus the usage of FAF increased the rate of the unresolvable ABRT reports.
+Since ABRT has started using FAF as the first instance of a bug report destination, ABRT no longer forces users to add duplicate comments and adds their login to CC List of duplicate bugs. This efficiently means that a bug's reporter is the only contact who can provide additional info if required. Unfortunately, the users reporting via ABRT are too often unresponsive, thus the usage of FAF increased the rate of the unresolvable ABRT reports.
 
 Discussion
 ----------
