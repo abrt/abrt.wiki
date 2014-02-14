@@ -3,7 +3,7 @@ Since ABRT has started using FAF as the first instance of a bug report destinati
 Discussion
 ----------
 
-There are two known possible solutions. The first one is to enhance ABRT to add user to CC List of bugzilla bug returned by FAF. The second possible solution is to enhance FAF to became a new point of user-developer interaction. Event though, the latter one looks very interesting, we have decided to implement the first one. We (developers, testers, reporters) do not need a new bug tracking tool, we just need a tool which is fast when searching, provides statistics and allows users to report a crash without necessity to register in Bugzilla.
+There are two known possible solutions. The first one is to enhance ABRT to add user to CC List of bugzilla bug returned by FAF. The second possible solution is to enhance FAF to became a new point of user-developer interaction. Event though, the latter one looks very interesting, we have decided to implement the first one. We (developers, testers, reporters) do not need a new bug tracking tool, we just need a tool which is fast when searching, provides statistics and allows users to report a crash without necessity to create a Bugzilla account.
 
 Solution overview
 -----------------
