@@ -178,7 +178,7 @@ list of *ignored words* is kept in file:
 
 And the per-user list is in file:
 
-  /etc/libreport/ignored_words.conf
+  $HOME/.config/abrt/settings/ignored_words.conf
 
 Adjusting plugin configuration
 ==============================
