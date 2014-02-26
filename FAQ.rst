@@ -233,3 +233,9 @@ description|http://rmarko.fedorapeople.org/abrt-python/properties.html]].
 Tainted oopses in FAF
 ---------------------
 FAF collects tainted oopses because each received oops is forwarded to http://oops.kernel.org/ and kernel people want to see **every** oops and **not only untainted** ones.
+
+Why is my backtrace unusable?
+-----------------------------
+Unusable backtrace is usually caused by damaged coredump, missing debug information or usage of unsupported coding technique (i.e. JavaScript in GNOME3). These cause that the generated backtrace has low information value for developers because function names are replaced with '??' string which is place holder for unavailable function name. In order to provide valuable crash reports, ABRT will not let you create a Bugzilla bug for such a backtrace.
+
+You can use ABRT to send the unusable backtrace to maintainers via 'Email reporter', but this is on your own responsibility.
