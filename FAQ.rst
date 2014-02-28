@@ -190,11 +190,13 @@ groups to restrict the access to. The tricky part is that it has to be
 the internal id of the group from bugzilla database. To ease the pain,
 here is the list of the private group ids for supported bugzillas:
 
-+------------------------------+-------------------------------------------------+-----------------------------------+
-| Bugzilla server              | group name                                      | group ID to use in the settings   |
-+==============================+=================================================+===================================+
-| http://bugzilla.redhat.com   | Private Group (Bug is not viewable by public)   | private                           |
-+------------------------------+-------------------------------------------------+-----------------------------------+
++------------------------------+------------------------------------------------------------+-----------------------------------+
+| Bugzilla server              | group name                                                 | group ID to use in the settings   |
++==============================+============================================================+===================================+
+| http://bugzilla.redhat.com   | Fedora Contrib (Bug accessible by Fedora Contrib members ) | fedora_contrib_private            |
++------------------------------+------------------------------------------------------------+-----------------------------------+
+| http://bugzilla.redhat.com   | Private Group (Bug accessible only by the maintainer)      | private                           |
++------------------------------+------------------------------------------------------------+-----------------------------------+
 
 Screencasting
 -------------
