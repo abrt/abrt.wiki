@@ -28,16 +28,14 @@ package versions, snapshot of /proc and processing that report.  The collected
 data depends on the type of the problem and *can be customized per
 package/executable/library/version/etc.* Based on the configuration tool
 continues either by creating a microreport [1]_ and sending that microreport to
-an abrt server [2]_ (in Fedora and internal RHEL testing only) that collects
-anonymous statistics about crash count, top issues for packages and release or
-by sending a full report to either a customer portal, local or remote storage
-or bugzilla.  User is then presented with a link to the report based on the
-reporting mechanism e.g: kb article or bugzilla ticket url.
+an abrt server [2]_ that collects anonymous statistics about crash count, top
+issues for packages and release or by sending a full report to either a
+customer portal, local or remote storage or bugzilla.  User is then presented
+with a link to the report based on the reporting mechanism e.g: kb article or
+bugzilla ticket url.
 
 .. [1] [[uReport specs|https://github.com/abrt/faf/wiki/uReport#ureport1]]
-.. [2]
-   - https://abrt.brq.redhat.com/faf/summary/ (internal)
-   - https://retrace.fedoraproject.org/faf/summary/ (Fedora)
+.. [2] https://retrace.fedoraproject.org/faf/summary/ (Fedora)
 
 Features Overview
 -----------------
