@@ -162,7 +162,7 @@ Shortened Reporting
 Enables shortened GUI reporting where the reporting is interrupted
 after AutoreportingEvent is done. It means that the reporting is done
 when user clicks *"Report" button* on the notification buble. Upon that,
-ABRT uploads an uReport_ describing the notified problem, shows 
+ABRT uploads an uReport_ describing handled problem, shows 
 a notification bubble stating that the problem has been reported and finishes. 
 
 Shortened Reporting has no effect on the reporting process started from
