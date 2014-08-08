@@ -5,9 +5,9 @@ Shortened Reporting is described at [ABRT Configuration wiki](https://github.com
 Another goal is to make ABRT's reporting work-flow as similar as possible to [Oops!'s work-flow](https://wiki.gnome.org/Design/Apps/Oops). See also https://github.com/abrt/gnome-abrt/issues/37#issuecomment-27510713. 
 
 ### GIT Branches:
-libreport -> gh_gnome_abrt_37_ureport_comments
-abrt -> gh_gnome_abrt_37_ureport_comments
-gnome-abrt -> gh37_ureport_comments
+*  libreport -> gh_gnome_abrt_37_ureport_comments
+*  abrt -> gh_gnome_abrt_37_ureport_comments
+*  gnome-abrt -> gh37_ureport_comments
 
 ### Fedora yum repository:
 https://copr.fedoraproject.org/coprs/jfilak/abrt-oops/
