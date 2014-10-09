@@ -241,3 +241,9 @@ Why is my backtrace unusable?
 Unusable backtrace is usually caused by damaged coredump, missing debug information or usage of unsupported coding technique (i.e. JavaScript in GNOME3). These cause that the generated backtrace has low information value for developers because function names are replaced with '??' string which is place holder for unavailable function name. In order to provide valuable crash reports, ABRT will not let you create a Bugzilla bug for such a backtrace.
 
 You can use ABRT to send the unusable backtrace to maintainers via 'Email reporter', but this is on your own responsibility.
+
+How I can edit the ignored notifications?
+-----------------------------------------
+You can put a problem on the not-notified problems list by clicking **'Ignore Forever' button** in the notification bubble. ABRT stores the ignored problems list in a text file stored in ``$XDG_CACHE_HOME/abrt/ignored_problems`` [XDG_]. The text file consists from lines in CSV format where the first column is path to problem data directory, the second column is ``UUID`` (local identifier) and the last column is ``DUPHASH`` (global identifier).
+
+.. _XDG: http://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html
