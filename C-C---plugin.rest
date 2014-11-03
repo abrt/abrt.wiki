@@ -1,0 +1,18 @@
+Used /proc/[pid]/files:
+ * exe
+ * cmdline
+ * status
+ * maps
+ * limits
+ * cgroup
+ * cwd
+ * root
+ * environ
+ * fd/
+ * fdinfo/
+
+Other files:
+ * /proc/sys/crypto/fips_enabled
+ * /tmp/jvm_[pid]/hs_error.log
+ * [cwd]/hs_err_pid[pid].log
+    
