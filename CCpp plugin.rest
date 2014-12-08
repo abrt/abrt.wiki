@@ -31,3 +31,9 @@
 +-------------------------------+ hs_error.log    +
 | [cwd]/hs_err_pid[pid].log     |                 |
 +-------------------------------+-----------------+
+
+Features
+~~~~~~~~
+- Save binary image - useful, for example, when deleted binary segfaults
+- Make compat core - if 'ulimit -c' > 0 creates a core in CWD
+- Throttling
