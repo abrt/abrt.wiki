@@ -34,6 +34,26 @@
 
 Features
 ~~~~~~~~
-- Save binary image - useful, for example, when deleted binary segfaults
-- Make compat core - if 'ulimit -c' > 0 creates a core in CWD
-- Throttling
+Save binary image
+  useful, for example, when a deleted binary segfaults
+
+Make compat core
+  if 'ulimit -c' is higher than 0, the hook creates a core in CWD
+
+Throttling 
+  `/var/tmp/abrt/last-ccpp` contains a path to the last crashed executable,
+  if the file contents equals to the crashing executable and the file was
+  modified in less than 20s ago, the crash will be ignored
+
+Crash-time stacktrace
+  produces more reliable stacktraces then those obtained by unwinding
+  core dump files, because the linked libraries that could be already
+  deleted are still present in memory; these stacktraces are reduced to
+  function names and addresses in sake of speed and security (no gdb)
+
+Not saving core files
+  for users who are not interested in filing bugs in the bug tracking tools
+  like Bugzilla, but want to send crash statistics in the form of uReport_;
+  it works in tandem with *Crash-time stacktrace*
+
+.. _uReport: https://github.com/abrt/faf/wiki/uReport
