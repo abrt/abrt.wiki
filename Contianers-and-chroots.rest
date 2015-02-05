@@ -5,6 +5,7 @@ The core pattern have to use ``%P`` (global PID) instead of ``%p`` (PID) because
 *Docker* and *lxc* containers do not use chroots but *Mount namespace* and re-mounts *root*, so their ``/proc/[pid]/root`` points directly to ``/``. The only way how to find out container's root path on the host is exploring ``/proc/[pid]/mountinfo``.
 
 lxc: ``195 158 253:4 /lib/lxc/my_centos/rootfs / rw,relatime master:28 - ext4 /dev/mapper/vg_dhcp2120-var rw,seclabel,data=ordered``
+(Note: the path on host is mount point of /dev/mapper/vg_dhcp2120-var + /lib/lxc/my_centos/rootfs)
 
 Docker: ``235 196 253:8 /rootfs / rw,relatime - ext4 /dev/mapper/docker-253:4-7996849-4695758e3c22db29abfae7abaac38d65c22398be4becdb46a31700a6be8e56a0 rw,context="system_u:object_r:svirt_sandbox_file_t:s0:c100,c151",discard,stripe=16,data=ordered``
 
