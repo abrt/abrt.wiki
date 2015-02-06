@@ -12,7 +12,7 @@ Docker: ``235 196 253:8 /rootfs / rw,relatime - ext4 /dev/mapper/docker-253:4-79
 
 ABRT can save the package version and other data by setting root to ``/proc/[pid]/root`` at the time of crash.
 
-``/proc/[pid]/mountstats`` seems to be more readable and easier for parsing but lacks the path to root (and ``mounts`` too):
+``/proc/[pid]/mountstats`` seems to be more readable and easier for parsing but lacks the path to root (and ``mounts`` too, only ``mountsinfo`` can server our purpose https://lkml.org/lkml/2008/1/29/136):
 
 ```
 device rootfs mounted on / with fstype rootfs
