@@ -1,25 +1,63 @@
-ABRT is stores a value of `/proc/[pid]/root` link in problem directories and uses it to run *rpm* with `chroot` argument. Thus ABRT can report problems occurred within tools like *mock*. It might be necessary to import `rpm GPG keys` from the *chrooted* system on the host or turn ``OpenGPGCheck`` off in ``/etc/abrt/abrt-action-save-package-data.conf``.
+ABRT stores a value of `/proc/[pid]/root` link in problem directories and uses it to run *rpm* root directory argument. Thus ABRT can report problems occurred within tools like *mock*. It might be necessary to import `rpm GPG keys` from the *chrooted* system on the host or turn ``OpenGPGCheck`` off in ``/etc/abrt/abrt-action-save-package-data.conf``.
 
 The core pattern have to use ``%P`` (global PID) instead of ``%p`` (PID) because containers use PID namespaces, therefore PID is invalid in the host context where the core pattern is being executed. The global pid was introduced in Linux 3.12 in this commit: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=65aafb1e7484b7434a0c1d4c593191ebe5776a2f
 
 *Docker* and *lxc* containers do not use chroots but *Mount namespace* and re-mounts *root*, so their ``/proc/[pid]/root`` points directly to ``/``. The only way how to find out container's root path on the host is exploring ``/proc/[pid]/mountinfo``.
 
-lxc: ``195 158 253:4 /lib/lxc/my_centos/rootfs / rw,relatime master:28 - ext4 /dev/mapper/vg_dhcp2120-var rw,seclabel,data=ordered``
+lxc:
+```
+195 158 253:4 /lib/lxc/my_centos/rootfs / rw,relatime master:28 - ext4 /dev/mapper/vg_dhcp2120-var rw,seclabel,data=ordered
+```
 (Note: the path on host is mount point of /dev/mapper/vg_dhcp2120-var + /lib/lxc/my_centos/rootfs)
 
-Docker: ``235 196 253:8 /rootfs / rw,relatime - ext4 /dev/mapper/docker-253:4-7996849-4695758e3c22db29abfae7abaac38d65c22398be4becdb46a31700a6be8e56a0 rw,context="system_u:object_r:svirt_sandbox_file_t:s0:c100,c151",discard,stripe=16,data=ordered``
-
-
-ABRT can save the package version and other data by setting root to ``/proc/[pid]/root`` at the time of crash.
+Docker:
+```
+235 196 253:8 /rootfs / rw,relatime - ext4 /dev/mapper/docker-253:4-7996849-4695758e3c22db29abfae7abaac38d65c22398be4becdb46a31700a6be8e56a0 rw,context="system_u:object_r:svirt_sandbox_file_t:s0:c100,c151",discard,stripe=16,data=ordered
+```
 
 ``/proc/[pid]/mountstats`` seems to be more readable and easier for parsing but lacks the path to root (and ``mounts`` too, only ``mountsinfo`` can server our purpose https://lkml.org/lkml/2008/1/29/136):
 
+Docker:
 ```
 device rootfs mounted on / with fstype rootfs
 device /dev/mapper/docker-253:4-7996849-d7fc69ae13a79a3deb48395d795527ce6e945b89ce2131d8ba45d71475f516b9 mounted on / with fstype ext4
 ```
 
+lxc:
 ```
 device rootfs mounted on / with fstype rootfs
 device /dev/mapper/vg_dhcp2120-var mounted on / with fstype ext4
 ```
+
+The package version and other data by can be obtained by calling ``rpm -qf $(executable)`` with ``proc/[pid]/root`` as root directory from the coredump hook at the time of crash. Unfortunately, **rpm -qf** is extremely slow and doing so would block the crashing process from restarting. Hence, the only data ABRT can obtain from the container are files like ``/etc/os-release``. 
+
+*lxc* and *mock* uses regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
+
+Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Since processes running in containers are regular processes the only way to detect that a process is in a container is comparing its kernel namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container.
+
+ABRT will create a new problem element called **namespaces** having the following format:
+ - ``$(namespace) : $(status)``
+ - **$(namespace)** is one of *ipc*, *mnt*, *net*, *pid*, *uts* or *user*
+ - **$(status)** is one of *own*, *default* or *unknown* (when corresponding namespace is not supported by kernel)
+
+**mock**
+```
+ipc  : own
+mnt  : own
+net  : default
+pid  : default
+uts  : own
+user : unknown
+```
+
+**docker**
+```
+ipc  : own
+mnt  : own
+net  : own
+pid  : own
+uts  : own
+user : unknown
+```
+
+ABRT can get **conateiner id** from ``mountinfo`` and call ``docker inspect $(container id)``. To get the package metadata ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run ... $(image) rpm -qf $(executable)``.
