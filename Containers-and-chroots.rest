@@ -33,7 +33,9 @@ The package version and other data by can be obtained by calling ``rpm -qf $(exe
 
 *lxc* and *mock* uses regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
 
-Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Since processes running in containers are regular processes the only way to detect that a process is in a container is comparing its kernel namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container.
+Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Since processes running in containers are regular processes the only way to detect that a process is in a container is comparing its kernel namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container. 
+
+Note: the super privileged containers share namespaces with the host!!! 
 
 ABRT will create a new problem element called **namespaces** having the following format:
  - ``$(namespace) : $(status)``
@@ -61,3 +63,5 @@ user : unknown
 ```
 
 ABRT can get **conateiner id** from ``mountinfo`` and call ``docker inspect $(container id)``. To get the package metadata ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run ... $(image) rpm -qf $(executable)``.
+
+Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process and a docker image is read-only (docker rollbacks all the changes made by a process when the process exits), so ABRT must collect all information at crash time.
