@@ -75,13 +75,13 @@ What ABRT shall provide in its problem reports
     value of %P described above
 
   init_cmdline
-    command line of the firs non-containerized parent process of a crashed process
+    command line of the firs non-containerized parent process of a crashed process : ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra``
 
   container_id
-    the first column of ``docker ps`` output
+    the first column of ``docker ps`` output (``7e00595ea1c3``)
 
   container_image
-    name of the image used to create a container
+    name of the image used to create a container (e.g. ``rhel7``)
 
   docker_introspect
     output of ``docker inspect $(container_id)`` 
