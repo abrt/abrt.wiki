@@ -91,7 +91,7 @@ What ABRT additional info shall provide in its problem reports
 
 How ABRT shall notify detected crashes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Another goal of ABRT's container efforts is to inform administrator about the detected problems. ABRT has to provide its own "subsystem" to **Cockpit Project**. It should not be hard because the detected problem data are already available on DBus, so adding support for ABRT to Cockipt is a manner of writing a for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able present the detected problems and allow users to delete them.
+Another goal of ABRT's container efforts is to inform administrators about the detected problems. ABRT has to provide its own "subsystem" to **Cockpit Project**. It should not be hard because the detected problem data is already available on DBus, so adding support for ABRT to Cockipt is a matter of writing for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able present the detected problems and allow users to delete them.
 
 ```
 problems = DBus.System(org.freedesktop.Problems, /org/freedesktop/problems, org.freedesktop.Problems);
