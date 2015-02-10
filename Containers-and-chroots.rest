@@ -1,3 +1,5 @@
+ABRT has to learn how to handle crashes of containerized and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also need to have information about container image and "... please help us ...".
+
 ABRT stores a value of `/proc/[pid]/root` link in problem directories and uses it to run *rpm* root directory argument. Thus ABRT can report problems occurred within tools like *mock*. It might be necessary to import `rpm GPG keys` from the *chrooted* system on the host or turn ``OpenGPGCheck`` off in ``/etc/abrt/abrt-action-save-package-data.conf``.
 
 The core pattern have to use ``%P`` (global PID) instead of ``%p`` (PID) because containers use PID namespaces, therefore PID is invalid in the host context where the core pattern is being executed. The global pid was introduced in Linux 3.12 in this commit: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=65aafb1e7484b7434a0c1d4c593191ebe5776a2f
@@ -31,16 +33,16 @@ device /dev/mapper/vg_dhcp2120-var mounted on / with fstype ext4
 
 The package version and other data by can be obtained by calling ``rpm -qf $(executable)`` with ``proc/[pid]/root`` as root directory from the coredump hook at the time of crash. Unfortunately, **rpm -qf** is extremely slow and doing so would block the crashing process from restarting. Hence, the only data ABRT can obtain from the container are files like ``/etc/os-release``. 
 
-*lxc* and *mock* uses regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
+*lxc* and *mock* use regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
 
 Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Since processes running in containers are regular processes the only way to detect that a process is in a container is comparing its kernel namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container. 
 
-Note: the super privileged containers share namespaces with the host, so we have to inspect ``container`` environment variable which should contain the string *docker* for processes running in a docker container.
+Note: the super privileged containers share some namespaces with the host, so we have to inspect ``container`` environment variable which should contain the string *docker* for processes running in a docker container.
 
-ABRT will create a new problem element called **namespaces** having the following format:
+ABRT will create a new problem element called **namespaces** having lines in the following format:
  - ``$(namespace) : $(status)``
- - **$(namespace)** is one of *ipc*, *mnt*, *net*, *pid*, *uts* or *user*
- - **$(status)** is one of *own*, *default* or *unknown* (when corresponding namespace is not supported by kernel)
+ - where *$(namespace)* is one of *ipc*, *mnt*, *net*, *pid*, *uts* or *user*
+ - where *$(status)* is one of *own*, *default* or *unknown* (when corresponding namespace is not supported by kernel)
 
 **mock**
 ```
@@ -62,12 +64,12 @@ uts  : own
 user : unknown
 ```
 
-ABRT can get **conateiner id** from ``mountinfo`` and call ``docker inspect $(container id)``. To get the package metadata ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run ... $(image) rpm -qf $(executable)``.
+ABRT can get **CONTAINER ID** from ``mountinfo`` and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run ... $(image) rpm -qf $(executable)``.
 
 Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process and a docker image is read-only (docker rollbacks all the changes made by a process when the process exits), so ABRT must collect all information at crash time.
 
-What ABRT shall provide in its problem reports
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What ABRT additional info shall provide in its problem reports
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   namespaces
     described above
 
@@ -85,3 +87,19 @@ What ABRT shall provide in its problem reports
 
   docker_introspect
     output of ``docker inspect $(container_id)`` 
+
+
+How ABRT shall notify detected crashes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Another goal of ABRT's container efforts is to inform administrator about the detected problems. ABRT has to provide its own "subsystem" to **Cockpit Project**. It should not be hard because the detected problem data are already available on DBus, so adding support for ABRT to Cockipt is a manner of writing a for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able present the detected problems and allow users to delete them.
+
+```
+problems = DBus.System(org.freedesktop.Problems, /org/freedesktop/problems, org.freedesktop.Problems);
+
+for (p in problems.GetAllProblems())
+{
+   values = problems.GetInfo(p, ["component", "container_image", "package", "count", "time"]);
+   /* Convert values to table rows*/
+}
+```
+  
