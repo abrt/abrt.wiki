@@ -64,7 +64,7 @@ uts  : own
 user : unknown
 ```
 
-ABRT can get **CONTAINER ID** from ``mountinfo`` and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run ... $(image) rpm -qf $(executable)``.
+ABRT can get **CONTAINER ID** from ``mountinfo`` and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run -i -t $(container_image) rpm -qf --qf "%{name} %{version} %{release} %{epoch} %{arch}" $(executable)``.
 
 Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process and a docker image is read-only (docker rollbacks all the changes made by a process when the process exits), so ABRT must collect all information at crash time.
 
@@ -102,5 +102,7 @@ for (p in problems.GetAllProblems())
    /* Convert values to table rows*/
 }
 ```
-  
-API: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
+
+The Cockpit "subsystem" must update its UI upon receiving Crash DBus signal which is emitted by ABRT for each detected crash (problem).
+
+Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
