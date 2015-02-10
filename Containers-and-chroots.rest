@@ -35,7 +35,7 @@ The package version and other data by can be obtained by calling ``rpm -qf $(exe
 
 Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Since processes running in containers are regular processes the only way to detect that a process is in a container is comparing its kernel namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container. 
 
-Note: the super privileged containers share namespaces with the host!!! 
+Note: the super privileged containers share namespaces with the host, so we have to inspect ``container`` environment variable which should contain the string *docker* for processes running in a docker container.
 
 ABRT will create a new problem element called **namespaces** having the following format:
  - ``$(namespace) : $(status)``
@@ -83,5 +83,5 @@ What ABRT shall provide in its problem reports
   container_image
     name of the image used to create a container
 
-  docker_introscpec
+  docker_introspect
     output of ``docker inspect $(container_id)`` 
