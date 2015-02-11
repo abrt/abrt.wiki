@@ -64,7 +64,7 @@ uts  : own
 user : unknown
 ```
 
-ABRT can get **CONTAINER ID** from ``mountinfo`` (update 2015-02-11: a containerized process has ``container_uuid`` environment variable set to **CONTAINER ID**) and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run -i -t $(container_image) rpm -qf --qf "%{name} %{version} %{release} %{epoch} %{arch}" $(executable)``.
+ABRT can get **CONTAINER ID** from ``mountinfo`` (update 2015-02-11: a containerized process has ``container_uuid`` environment variable set to **CONTAINER ID**, or ``HOSTNAME`` is set to a shorter version of **CONTAINER ID**) and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run -i -t $(container_image) rpm -qf --qf "%{name} %{version} %{release} %{epoch} %{arch}" $(executable)``.
 
 Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process and a docker image is read-only (docker rollbacks all the changes made by a process when the process exits), so ABRT must collect all information at crash time.
 
