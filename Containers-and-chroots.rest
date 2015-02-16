@@ -1,5 +1,58 @@
 ABRT has to learn how to handle crashes of containerized and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also need to have information about container image and "... please help us ...".
 
+What ABRT additional info shall provide in its problem reports
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  namespaces
+    list of process's namespaces compared to PID1's namespaces : ``default`` means same, ``own`` means different
+
+  global_pid
+    value of %P as passed by kernel to the core_pattern helper (see ``man core`` for more details)
+
+  container
+    value of ``container`` environment variable if exists
+
+  container_uuid
+    value of ``container_uuid`` environment variable if exists
+
+  container_cmdline
+    command line of the first non-containerized parent process of a crashed process : (eg ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra``) (note: was init_cmdline)
+
+  container_id
+    the first column of ``docker ps`` output (``7e00595ea1c3``) - parsed from ``mountinfo``
+
+  container_image
+    name of the image used to create a container (e.g. ``rhel7``)
+
+  docker_introspect
+    output of ``docker inspect $(container_id)`` 
+
+
+How ABRT shall notify detected crashes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Another goal of ABRT's container efforts is to inform administrators about the detected problems. ABRT has to provide its own "subsystem" to **Cockpit Project**. It should not be hard because the detected problem data is already available on DBus, so adding support for ABRT to Cockipt is a matter of writing for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able to present the detected problems and allow users to delete them.
+
+```
+problems = DBus.System(org.freedesktop.Problems, /org/freedesktop/problems, org.freedesktop.Problems);
+
+for (p in problems.GetAllProblems())
+{
+   values = problems.GetInfo(p, ["component", "container_image", "package", "count", "time"]);
+   /* Convert values to table rows*/
+}
+```
+
+The Cockpit "subsystem" must update its UI upon receiving Crash DBus signal which is emitted by ABRT for each detected crash (problem).
+
+The delete statement should look like this:
+```
+problems.DeleteProblem([p])
+```
+
+Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
+
+Technical notes
+~~~~~~~~~~~~~~~
+
 ABRT stores a value of `/proc/[pid]/root` link in problem directories and uses it to run *rpm* root directory argument. Thus ABRT can report problems occurred within tools like *mock*. It might be necessary to import `rpm GPG keys` from the *chrooted* system on the host or turn ``OpenGPGCheck`` off in ``/etc/abrt/abrt-action-save-package-data.conf``.
 
 The core pattern have to use ``%P`` (global PID) instead of ``%p`` (PID) because containers use PID namespaces, therefore PID is invalid in the host context where the core pattern is being executed. The global pid was introduced in Linux 3.12 in this commit: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=65aafb1e7484b7434a0c1d4c593191ebe5776a2f
@@ -67,53 +120,3 @@ user : unknown
 ABRT can get **CONTAINER ID** from ``mountinfo`` (update 2015-02-11: a containerized process has ``container_uuid`` environment variable set to **CONTAINER ID**, or ``HOSTNAME`` is set to a shorter version of **CONTAINER ID**) and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run -i -t $(container_image) rpm -qf --qf "%{name} %{version} %{release} %{epoch} %{arch}" $(executable)``.
 
 Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process and a docker image is read-only (docker rollbacks all the changes made by a process when the process exits), so ABRT must collect all information at crash time.
-
-What ABRT additional info shall provide in its problem reports
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  namespaces
-    described above
-
-  global_pid
-    value of %P described above
-
-  container
-    value of ``container`` environment variable
-
-  container_uuid
-    value of ``container_uuid`` environment variable
-
-  container_cmdline
-    command line of the firs non-containerized parent process of a crashed process : ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra`` (note: was init_cmdline)
-
-  container_id
-    the first column of ``docker ps`` output (``7e00595ea1c3``) - parsed from ``mountinfo``
-
-  container_image
-    name of the image used to create a container (e.g. ``rhel7``)
-
-  docker_introspect
-    output of ``docker inspect $(container_id)`` 
-
-
-How ABRT shall notify detected crashes
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Another goal of ABRT's container efforts is to inform administrators about the detected problems. ABRT has to provide its own "subsystem" to **Cockpit Project**. It should not be hard because the detected problem data is already available on DBus, so adding support for ABRT to Cockipt is a matter of writing for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able to present the detected problems and allow users to delete them.
-
-```
-problems = DBus.System(org.freedesktop.Problems, /org/freedesktop/problems, org.freedesktop.Problems);
-
-for (p in problems.GetAllProblems())
-{
-   values = problems.GetInfo(p, ["component", "container_image", "package", "count", "time"]);
-   /* Convert values to table rows*/
-}
-```
-
-The Cockpit "subsystem" must update its UI upon receiving Crash DBus signal which is emitted by ABRT for each detected crash (problem).
-
-The delete statement should look like this:
-```
-problems.DeleteProblem([p])
-```
-
-Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
