@@ -48,6 +48,8 @@ The delete statement should look like this:
 problems.DeleteProblem([p])
 ```
 
+Work in progress: https://github.com/abrt/cockpit-abrt/
+
 Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
 
 Technical notes
