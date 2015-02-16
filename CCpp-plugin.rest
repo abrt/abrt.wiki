@@ -2,7 +2,7 @@
 Features
 ~~~~~~~~
 Disk space consumption quota
-  stores coredump in ABRT directory only if there is enough space (`/etc/abrt.conf` : `MaxCrashReportsSize`); otherwise attempts to create core according to saved `/proc/sys/kernel/core_pattern`
+  stores coredump in ABRT directory only if there is enough space (`/etc/abrt.conf` : `MaxCrashReportsSize`); otherwise attempts to create a coredump according to a pattern from old `/proc/sys/kernel/core_pattern`
 
 Save binary image
   useful, for example, when a deleted binary segfaults
