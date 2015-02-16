@@ -3,7 +3,7 @@ ABRT has to learn how to handle crashes of containerized and chrooted processes.
 What ABRT additional info shall provide in its problem reports
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   namespaces
-    list of process's namespaces compared to PID1's namespaces : ``default`` means same, ``own`` means different
+    list of process's namespaces compared to PID1's namespaces : ``default`` means same, ``own`` means different (see examples in the section "Technical notes")
 
   global_pid
     value of %P as passed by kernel to the core_pattern helper (see ``man core`` for more details)
