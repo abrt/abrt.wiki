@@ -90,6 +90,8 @@ The package version and other data by can be obtained by calling ``rpm -qf $(exe
 
 *lxc* and *mock* use regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
 
+Michal Toman has proposed a reliable way of finding out that OS & package information must be read from ``/proc/[pid]/root``. The core_pattern helper needs to compare *inode* of "/" as visible by the helper and *inode* of ``/proc/[pid]/root``. If those two inodes differ, then the process has own root directory.
+
 Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Since processes running in containers are regular processes the only way to detect that a process is in a container is comparing its kernel namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container. 
 
 Note: the super privileged containers share some namespaces with the host, so we have to inspect ``container`` environment variable which should contain the string *docker* for processes running in a docker container.
