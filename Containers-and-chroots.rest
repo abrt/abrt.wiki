@@ -15,7 +15,7 @@ What ABRT additional info shall provide in its problem reports
     value of ``container_uuid`` environment variable if exists
 
   container_cmdline
-    command line of the first non-containerized parent process of a crashed process : (eg ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra``) (note: was init_cmdline)
+    command line of the first non-containerized parent process of a crashed process : (eg ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra`` or ``/usr/bin/systemd-nspawn -M fa42456218bd4dce89e4915632eb593a -D /var/lib/mock/fedora-20-x86_64/root /bin/sh -i -l``) (note: was init_cmdline)
 
   container_id
     the first column of ``docker ps`` output (``7e00595ea1c3``) - parsed from ``mountinfo``
@@ -59,7 +59,7 @@ ABRT stores a value of `/proc/[pid]/root` link in problem directories and uses i
 
 The core pattern have to use ``%P`` (global PID) instead of ``%p`` (PID) because containers use PID namespaces, therefore PID is invalid in the host context where the core pattern is being executed. The global pid was introduced in Linux 3.12 in this commit: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=65aafb1e7484b7434a0c1d4c593191ebe5776a2f
 
-*Docker* and *lxc* containers do not use chroots but *Mount namespace* and re-mounts *root*, so their ``/proc/[pid]/root`` points directly to ``/``. The only way how to find out container's root path on the host is exploring ``/proc/[pid]/mountinfo``.
+*Docker*, *lxc* and *systemd-nspawn* do not use chroots but *Mount namespace* and re-mounts *root*, so their ``/proc/[pid]/root`` points directly to ``/``. The only way how to find out container's root path on the host is exploring ``/proc/[pid]/mountinfo``.
 
 lxc:
 ```
@@ -70,6 +70,10 @@ lxc:
 Docker:
 ```
 235 196 253:8 /rootfs / rw,relatime - ext4 /dev/mapper/docker-253:4-7996849-4695758e3c22db29abfae7abaac38d65c22398be4becdb46a31700a6be8e56a0 rw,context="system_u:object_r:svirt_sandbox_file_t:s0:c100,c151",discard,stripe=16,data=ordered
+```
+systemd-nspawn:
+```
+302 265 253:4 /lib/mock/fedora-20-x86_64/root / rw,relatime master:28 - ext4 /dev/mapper/vg_dhcp2120-var rw,seclabel,data=ordered
 ```
 
 ``/proc/[pid]/mountstats`` seems to be more readable and easier for parsing but lacks the path to root (and ``mounts`` too, only ``mountsinfo`` can server our purpose https://lkml.org/lkml/2008/1/29/136):
@@ -88,15 +92,19 @@ device /dev/mapper/vg_dhcp2120-var mounted on / with fstype ext4
 
 The package version and other data by can be obtained by calling ``rpm -qf $(executable)`` with ``proc/[pid]/root`` as root directory from the coredump hook at the time of crash. Unfortunately, **rpm -qf** is extremely slow and doing so would block the crashing process from restarting. Hence, the only data ABRT can obtain from the container are files like ``/etc/os-release``. 
 
-*lxc* and *mock* use regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
+*lxc*, *systemd-nspawn* and *mock* use regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
 
 Michal Toman has proposed a reliable way of finding out that OS & package information must be read from ``/proc/[pid]/root``. The core_pattern helper needs to compare *inode* of "/" as visible by the helper and *inode* of ``/proc/[pid]/root``. If those two inodes differ, then the process has own root directory.
 
-Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Since processes running in containers are regular processes the only way to detect that a process is in a container is comparing its kernel namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container. 
+Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Also *systemd-nspawn* by default clear any changes made to the root when container exits.
 
-Note: the super privileged containers share some namespaces with the host, so we have to inspect ``container`` environment variable which should contain the string *docker* for processes running in a docker container.
+Since processes running in containers are regular processes the first idea of finding out that a process is in a container was comparing the process's namespaces to *PID 1*'s namespaces. If all process's namespaces differ from *PID 1*'s namespaces, then the process can be considered running in a container. 
 
-ABRT will create a new problem element called **namespaces** having lines in the following format:
+However the super privileged containers share some namespaces (*pid*, *ipc* and *net*) with the host and it's quite common to share *network* and *user* namespaces. There are some efforts to force usage of ``container`` environment variable which should contain the name of container, but it has poor support in *docker* (an image has to set this variable on its own) and *lxc* (only the init process has this variable set).
+
+ABRT will consider a process running inside a container when the process has own *mount* namespace and has re-mounted ``/``. However this heuristics will be used only if ``container`` environment variable isn't set.
+
+For debugging purposes ABRT will create a new problem element called **namespaces** having lines in the following format:
  - ``$(namespace) : $(status)``
  - where *$(namespace)* is one of *ipc*, *mnt*, *net*, *pid*, *uts* or *user*
  - where *$(status)* is one of *own*, *default* or *unknown* (when corresponding namespace is not supported by kernel)
@@ -107,6 +115,16 @@ ipc  : own
 mnt  : own
 net  : default
 pid  : default
+uts  : own
+user : unknown
+```
+
+**systemd-nspawn**
+```
+ipc  : own
+mnt  : own
+net  : default
+pid  : own
 uts  : own
 user : unknown
 ```
@@ -123,4 +141,4 @@ user : unknown
 
 ABRT can get **CONTAINER ID** from ``mountinfo`` (update 2015-02-11: a containerized process has ``container_uuid`` environment variable set to **CONTAINER ID**, or ``HOSTNAME`` is set to a shorter version of **CONTAINER ID**) and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run -i -t $(container_image) rpm -qf --qf "%{name} %{version} %{release} %{epoch} %{arch}" $(executable)``.
 
-Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process. Also taking into account the fact that a docker image is read-only (docker rollbacks all the changes made by processes when the container exits), ABRT must collect all information at crash time, otherwise some crucial information might get lost.
+Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process. Also taking into account the fact that a docker image is read-only (docker rollbacks all the changes made by processes when the container exits), ABRT must collect all information at crash time, otherwise some crucial information might get lost. The same apply for *systemd-nspawn* because its containers are *"volatile"* by default.
