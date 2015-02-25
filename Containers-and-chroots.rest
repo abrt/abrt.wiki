@@ -26,6 +26,11 @@ What ABRT additional info shall provide in its problem reports
   docker_introspect
     output of ``docker inspect $(container_id)`` 
 
+  mountinfo
+    a copy of ``/proc/[pid]/mountinfo``
+
+The list of all elements collected by ABRT is available at: http://abrt.readthedocs.org/en/latest/design.html#elements-collected-by-abrt
+
 
 How ABRT shall notify detected crashes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
