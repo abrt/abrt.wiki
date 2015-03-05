@@ -79,6 +79,10 @@ mailx
 DBus notifications
   How can we export org.freedesktop.Problems service for Cockpit and other consumers?
 
+  * /etc/dbus-1/system.d/dbus-abrt.conf
+  * /usr/share/dbus-1/system-services/org.freedesktop.problems.service
+  * /usr/share/dbus-1/interfaces/org.freedesktop.Problems.xml
+
 Kernel oopses
   ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald.
 
