@@ -57,6 +57,31 @@ Work in progress: https://github.com/abrt/cockpit-abrt/
 
 Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
 
+ABRT Docker image
+~~~~~~~~~~~~~~~~~
+There is a couple of problems that we have to overcome in order to be able to make an ABRT docker image.
+
+  /proc/sys/kernel/core_pattern
+    Kernel executes the core_pattern helper in host's namespaces, thus the core_pattern helper must be placed on host's file system.
+
+  /var/tmp/abrt
+    abrtd recreates this directory every time it gets removed since the ABRT problem hooks cannot create the directory with the right context, thus an ABRT container has to have /var/tmp mapped to hots's /var/tmp
+
+  mailx
+    ABRT sends an email to root every time it detects a crash but mailx fails with a strange error
+
+  DBus notifications
+    How can we export org.freedesktop.Problems service for Cockpit and other consumers?
+
+  Kernel oopses
+    ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald.
+
+  Uncaught Python, Java and Ruby exceptions
+    The relevant ABRT problem hooks must be installed in client containers because those hooks integrate themselves into the runtime. 
+
+  Save package data
+    An ABRT container cannot run **rpm -qf $crashed_binar** in containers but can run it on host if the container is privileged and has mounted host's / to /host.
+
 Technical notes
 ~~~~~~~~~~~~~~~
 
