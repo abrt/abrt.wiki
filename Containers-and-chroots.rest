@@ -83,10 +83,10 @@ DBus notifications
   * /usr/share/dbus-1/system-services/org.freedesktop.problems.service -> /host/usr/local/share/dbus-1/system-services/org.freedesktop.problems.service
   * /usr/share/dbus-1/interfaces/org.freedesktop.Problems.xml (not needed)
 
-  abrt-dbus must be converted into a long running service (now it exits after a few seconds of inactivity).
+  abrt-dbus must be converted into a long running service (now it exits after a few seconds of inactivity, solution ``abrt-dbus -t 4294967295``).
 
 Kernel oopses
-  ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald.
+  ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald (``-v /var/log:/var/log``).
 
 Uncaught Python, Java and Ruby exceptions
   The relevant ABRT problem hooks must be installed in client containers because those hooks integrate themselves into the runtime. 
