@@ -79,9 +79,11 @@ mailx
 DBus notifications
   How can we export org.freedesktop.Problems service for Cockpit and other consumers?
 
-  * /etc/dbus-1/system.d/dbus-abrt.conf
-  * /usr/share/dbus-1/system-services/org.freedesktop.problems.service
-  * /usr/share/dbus-1/interfaces/org.freedesktop.Problems.xml
+  * /etc/dbus-1/system.d/dbus-abrt.conf -> /host/etc/dbus-1/system.d/dbus-abrt.conf
+  * /usr/share/dbus-1/system-services/org.freedesktop.problems.service -> /host/usr/local/share/dbus-1/system-services/org.freedesktop.problems.service
+  * /usr/share/dbus-1/interfaces/org.freedesktop.Problems.xml (not needed)
+
+  abrt-dbus must be converted into a long running service (now it exits after a few seconds of inactivity).
 
 Kernel oopses
   ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald.
@@ -91,6 +93,9 @@ Uncaught Python, Java and Ruby exceptions
 
 RPM data
   An ABRT container cannot run **rpm -qf $crashed_binar** in containers but the container can run it on host if the container is privileged and has mounted host's / to /host (``-v /:/host``).
+
+Cockpit module
+  https://github.com/abrt/cockpit-abrt
 
 Technical notes
 ~~~~~~~~~~~~~~~
