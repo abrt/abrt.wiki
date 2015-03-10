@@ -1,0 +1,56 @@
+ABRT workflow
+*************
+
+Something crashed
+=================
+When your application crashes, the crash event is handled by one of ABRT’s 
+language or runtime dependent hooks which forwards the crash information to
+abrt daemon. The daemon stores the data in /var/tmp/abrt and runs a chain of
+events that for example collect more data about the system, produce backtrace
+from core dump or notifies a user.
+
+Workflow for reporting
+======================
+
+If you report a crash (either via gnome-abrt or abrt-cli report) the workflows is the following:
+
+1. send uReport [1] to FAF server [2] - FAF server returns where the bug was reported. (For example https://bugzilla.redhat.com/show_bug.cgi?id=1090572)
+2. send coredump to retrace server [3] - Retrace server sends back backtrace. Backtrace can be also generated locally.
+3. report to bug tracker [4] - Create a new issue in bug tracker, if duplicate issue exists, adds comment to the issue (attach better backtrace if is available)
+
+- [1] https://github.com/abrt/faf/wiki/uReport
+- [2] https://github.com/abrt/faf/wiki
+- [3] http://fedoraproject.org/wiki/Features/RetraceServer
+- [4] https://github.com/abrt/libreport/wiki/MantisBT
+
+
+**Ad 1. send uReport is to FAF server**
+
+FAF server is Crash collecting server, also known as ABRT server. Provides
+accurate statistics of incoming reports and acts as a proxy in front of
+bugzilla (or any other issue tracker) when it comes to automatic reporting of
+crashes. It’s designed to receive anonymous μReports and to find clusters of
+similar reports among them. For reports that are known, user receives fast
+response containing links to faf’s problem page, issue tracker or an entry from
+knowledge base, that contains number of well-known issues like usage of
+proprietary kernel modules or browser crashes caused by unsupported modules.
+
+**Ad 2. Generate backtrace from coredump**
+
+Generate backtrace can be done either locally or remotely by retrace server. In 
+the first case all required package with debug info will be downloaded and 
+backtrace will be generated. In the second case the coredump will be
+sent to the retrace server where the backtrace will be generated and after that
+sent back to the client.
+
+
+**Ad 3. Report to bug tracker (Bugzilla, etc.)**
+
+The reporter searches for potential duplicate reports. If no
+duplicate bug report exist the new bug report is created. Reporter can
+also fill the URL field with an URL to another bug tracker (e.g. ABRT
+Server report URL) and add a new comments
+and attachments to the bug report.
+
+
+
