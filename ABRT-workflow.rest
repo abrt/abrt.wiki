@@ -15,7 +15,7 @@ Workflow for reporting
 If you report a crash (either via gnome-abrt or abrt-cli report) the workflow is the following:
 
 1. send an uReport [1] to FAF server [2] - the FAF server returns whether the crash has already been reported and also might return some kind of a solution text. (For example https://bugzilla.redhat.com/show_bug.cgi?id=1090572).
-2. check the response from the FAF server - Display the information returned to the reporter and terminate the reporting in case there is a bug report for the crash; otherwise continue with the 3rd step
+2. check the response from the FAF server - Display the information returned to the reporter and terminate the reporting process in case there is a bug report for the crash; otherwise continue with the 3rd step
 3. generate backtrace from coredump
 
   a. send coredump to retrace server [3] - The Retrace server sends back backtrace
