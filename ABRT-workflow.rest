@@ -12,11 +12,16 @@ from core dump or notifies a user.
 Workflow for reporting
 ======================
 
-If you report a crash (either via gnome-abrt or abrt-cli report) the workflows is following:
+If you report a crash (either via gnome-abrt or abrt-cli report) the workflow is the following:
 
-1. send uReport [1] to FAF server [2] - FAF server returns where the bug was reported. (For example https://bugzilla.redhat.com/show_bug.cgi?id=1090572)
-2. send coredump to retrace server [3] - Retrace server sends back backtrace. Backtrace can be also generated locally.
-3. report to bug tracker [4] - Create a new issue in bug tracker, if duplicate issue exists, adds comment to the issue (attach better backtrace if is available)
+1. send an uReport [1] to FAF server [2] - the FAF server returns whether the crash has already been reported and also might return some kind of a solution text. (For example https://bugzilla.redhat.com/show_bug.cgi?id=1090572).
+2. check the response from the FAF server - Display the information returned to the reporter and terminate the reporting in case there is a bug report for the crash; otherwise continue with the 3rd step
+3. generate backtrace from coredump
+
+  a. send coredump to retrace server [3] - The Retrace server sends back backtrace
+  b. download all required debuginfo packages (it might be GiBs of data) and generate backtrace locally
+
+4. report the crash to bug tracker [4] - Create a new bug report in a bug tracking system, if a duplicate report exists, add a comment to the original report instead (attach a *"better"* backtrace if available)
 
 - [1] https://github.com/abrt/faf/wiki/uReport
 - [2] https://github.com/abrt/faf/wiki
