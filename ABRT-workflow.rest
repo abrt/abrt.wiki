@@ -12,16 +12,20 @@ from core dump or notifies a user.
 Workflow for reporting
 ======================
 
-If you report a crash (either via gnome-abrt or abrt-cli report) the workflow is the following:
+If an user reports a crash (either via *gnome-abrt* or *abrt-cli* report) the workflow is the following:
 
-1. send an uReport [1] to FAF server [2] - the FAF server returns whether the crash has already been reported and also might return some kind of a solution text. (For example https://bugzilla.redhat.com/show_bug.cgi?id=1090572).
-2. check the response from the FAF server - Display the information returned to the reporter and terminate the reporting process in case there is a bug report for the crash; otherwise continue with the 3rd step
-3. generate backtrace from coredump
+1. the reporting client sends a uReport [1] to FAF server (http://retrace.fedoraproject.org/faf/) [2] - the FAF server returns whether the crash has already been reported and also might return some kind of a solution text. (For example https://bugzilla.redhat.com/show_bug.cgi?id=1090572).
 
-  a. send coredump to retrace server [3] - The Retrace server sends back backtrace
-  b. download all required debuginfo packages (it might be GiBs of data) and generate backtrace locally
+2. the reporting client checks the response from the FAF server - the reporting client displays the information returned from the FAF server to the reporter and terminates the reporting process in case there is a bug report for the crash; otherwise the process continues with the 3rd step
 
-4. report the crash to bug tracker [4] - Create a new bug report in a bug tracking system, if a duplicate report exists, add a comment to the original report instead (attach a *"better"* backtrace if available)
+3. the reporter via the reporting client generates backtrace from coredump
+
+  a. the reporting client sends coredump to retrace server (http://retrace.fedoraproject.org/) [3] - the Retrace server sends backtrace back to the reporter's machine
+  b. the reporting client downloads all required debuginfo packages to the reporter's machine (it might be GiBs of data) and generates backtrace locally
+
+4. the reporter manually reviews the crash data and gives the reporting client an explicit permission to publish it - the reporting client provides the report with the tools to simplify this task for him
+
+5. the reporter via the reporting client reports the crash to Bug Tracker (e.g. https://bugzilla.redhat.com/) [4] - the reporting client creates a new bug in the bug tracking system. If a duplicate bug exists, the reporting client adds a comment to the original bug instead (attach a *"better"* backtrace if available). The duplicate case can happen only if there was a problem on the FAF server.
 
 - [1] https://github.com/abrt/faf/wiki/uReport
 - [2] https://github.com/abrt/faf/wiki
