@@ -74,7 +74,7 @@ There is a couple of problems that we have to overcome in order to be able to ma
   abrtd recreates this directory every time it gets removed since the ABRT problem hooks cannot create the directory with the right context, thus an ABRT container has to have /var/tmp mapped to hots's /var/tmp (``-v /var/tmp:/var/tmp``).
 
 mailx
-  ABRT sends an email to root every time it detects a crash but mailx fails with a strange error
+  ABRT sends an email to root every time it detects a crash but mailx fails with a strange error. (``yum install sendmail``, ``-v /var/spool:/var/spool``)
 
 DBus notifications
   How can we export org.freedesktop.Problems service for Cockpit and other consumers?
