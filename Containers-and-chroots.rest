@@ -57,6 +57,33 @@ Work in progress: https://github.com/abrt/cockpit-abrt/
 
 Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
 
+
+ABRT - Project Atomic
+~~~~~~~~~~~~~~~~~~~~~
+A new package called **abrt-atomic** has been created. The package pulls all necessary dependencies for the ABRT core_pattern helper:
+
+- augeas-libs
+- libreport
+- abrt-libs
+- abrt-addon-coredump-helper
+
+The abrt-atomic package has the following contents:
+
+/etc/abrt/plugins/CCpp_Atomic.conf
+  this file is an equivalent of */etc/abrt/plugins/CCpp.conf* but tuned for Atomic hosts, the package's post-install rpm scriptlet creates symlink */etc/abrt/plugins/CCpp.conf*
+
+/usr/lib/systemd/system/abrt-coredump-helper.service
+  this service sets ``/proc/sys/kernel/core_pattern`` to the desired value.
+
+Differences between CCpp.conf and CCpp_Atomic.conf:
+
+- **StandaloneHook** is set to *yes* in order to force the core_pattern helper to store core dump files even if abrtd is not running (on Workstation like setups the core_pattern helper doesn't store core dump in ``/var/tmp/abrt`` if abrtd isn't running, but creates a user core dump file according to the old ``/proc/sys/kernel/core_pattern``)
+- **SaveContainerizedPackageData** is set to *yes* to run *rpm -qf* in the crashed process's root at the time of crash (this may induce some delays to restarting of crashing processes, see Technical details below for more details)
+
+The core_pattern helper stores caught core dump files along with other collected information in sub-directories of ``/var/tmp/abrt`` which are name according to this pattern ``ccpp-$iso_date-$pid``. More details about the core_pattern helper can be found at: https://github.com/abrt/abrt/wiki/CCpp-plugin
+
+To allow the core_pattern helper to create ``/var/tmp/abr`` directory with correct SELinux labels this upstream commit https://github.com/fedora-selinux/selinux-policy/commit/9c8e65c58e276b9069c02f1ac938c47dca464d72 must be shipped with selinux-policy package.
+
 ABRT Docker image
 ~~~~~~~~~~~~~~~~~
 There is a couple of problems that we have to overcome in order to be able to make a Docker image for ABRT.
