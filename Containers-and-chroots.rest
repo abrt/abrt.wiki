@@ -100,6 +100,12 @@ There is a couple of problems that we have to overcome in order to be able to ma
 /var/tmp/abrt
   abrtd recreates this directory every time it gets removed since the ABRT problem hooks cannot create the directory with the right context, thus an ABRT container has to have /var/tmp mapped to hots's /var/tmp (``-v /var/tmp:/var/tmp``).
 
+/var/lib/abrt
+  ABRT Kernel oops plugin stores the last seen systemd-journal position in /var/lib/abrt/abrt-dump-journal-oops.state file and starts searching for kernel oopses from that position. This state file must be stored in a persistent storage (``-v /var/lib/abrt:/var/lib/abrt``).
+
+Signed rpm packages
+  ABRT verifies signature of rpm packages on non-container oriented setups by default (except Fedora Rawhide) and drops crashes of those which are not properly signed with the system rpm GPG keys. This allows ABRT to filter out crashes of packages not provided by OS provider which should not be reported to the default bug tracking system (Red Hat Bugzilla, CentOS Bug Tracker). Hence, the ABRT container either must use host's rpm GPG keys too or turn off this feature (``GPGKeysDir= /host/etc/pki/rpm-gpg`` | ``OpenGPGCheck = no`` | ``-e OPEN_GPG_CHECK=no``) (this has not yet been decided : 2015-03-13).
+
 mailx
   ABRT sends an email to root every time it detects a crash but mailx fails with a strange error. (``yum install sendmail``, ``-v /var/spool:/var/spool``)
 
