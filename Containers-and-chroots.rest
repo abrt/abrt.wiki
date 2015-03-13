@@ -80,7 +80,7 @@ Differences between CCpp.conf and CCpp_Atomic.conf:
 - **StandaloneHook** is set to *yes* in order to force the core_pattern helper to store core dump files even if abrtd is not running (on Workstation like setups the core_pattern helper doesn't store core dump in ``/var/tmp/abrt`` if abrtd isn't running, but creates a user core dump file according to the old ``/proc/sys/kernel/core_pattern``)
 - **SaveContainerizedPackageData** is set to *yes* to run *rpm -qf* in the crashed process's root at the time of crash (this may induce some delays to restarting of crashing processes, see Technical details below for more details)
 
-The core_pattern helper stores caught core dump files along with other collected information in sub-directories of ``/var/tmp/abrt`` which are name according to this pattern ``ccpp-$iso_date-$pid``. More details about the core_pattern helper can be found at: https://github.com/abrt/abrt/wiki/CCpp-plugin
+The core_pattern helper stores caught core dump files along with other collected information in sub-directories of ``/var/tmp/abrt`` which are named according to this pattern ``ccpp-$iso_date-$pid``. More details about the core_pattern helper can be found at: https://github.com/abrt/abrt/wiki/CCpp-plugin
 
 To allow the core_pattern helper to create ``/var/tmp/abr`` directory with correct SELinux labels this upstream commit https://github.com/fedora-selinux/selinux-policy/commit/9c8e65c58e276b9069c02f1ac938c47dca464d72 must be shipped with selinux-policy package.
 
@@ -131,7 +131,7 @@ ABRT stores a value of `/proc/[pid]/root` link in problem directories and uses i
 
 The core pattern have to use ``%P`` (global PID) instead of ``%p`` (PID) because containers use PID namespaces, therefore PID is invalid in the host context where the core pattern is being executed. The global pid was introduced in Linux 3.12 in this commit: http://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git/commit/?id=65aafb1e7484b7434a0c1d4c593191ebe5776a2f
 
-*Docker*, *lxc* and *systemd-nspawn* do not use chroots but *Mount namespace* and re-mounts *root*, so their ``/proc/[pid]/root`` points directly to ``/``. The only way how to find out container's root path on the host is exploring ``/proc/[pid]/mountinfo``.
+*Docker*, *lxc* and *systemd-nspawn* do not use chroots but *Mount namespace* and re-mounts *root*, so their ``/proc/[pid]/root`` points directly to ``/``. The only way to find out container's root path on the host is exploring ``/proc/[pid]/mountinfo``.
 
 lxc:
 ```
@@ -148,7 +148,7 @@ systemd-nspawn:
 302 265 253:4 /lib/mock/fedora-20-x86_64/root / rw,relatime master:28 - ext4 /dev/mapper/vg_dhcp2120-var rw,seclabel,data=ordered
 ```
 
-``/proc/[pid]/mountstats`` seems to be more readable and easier for parsing but lacks the path to root (and ``mounts`` too, only ``mountsinfo`` can server our purpose https://lkml.org/lkml/2008/1/29/136):
+``/proc/[pid]/mountstats`` seems to be more readable and easier to parse but lacks the path to root (and ``mounts`` too, only ``mountsinfo`` can serve our purpose https://lkml.org/lkml/2008/1/29/136):
 
 Docker:
 ```
@@ -162,11 +162,11 @@ device rootfs mounted on / with fstype rootfs
 device /dev/mapper/vg_dhcp2120-var mounted on / with fstype ext4
 ```
 
-The package version and other data by can be obtained by calling ``rpm -qf $(executable)`` with ``proc/[pid]/root`` as root directory from the coredump hook at the time of crash. Unfortunately, **rpm -qf** is extremely slow and doing so would block the crashing process from restarting. Hence, the only data ABRT can obtain from the container are files like ``/etc/os-release``. 
+The package version and other data by can be obtained by calling ``rpm -qf $(executable)`` with ``proc/[pid]/root`` as root directory from the core_pattern helper at the time of crash. Unfortunately, **rpm -qf** is extremely slow and doing so would block the crashing process from restarting. Hence, the only data ABRT can obtain from the container are files like ``/etc/os-release``. 
 
 *lxc*, *systemd-nspawn* and *mock* use regular file system so ABRT can run *rpm* with the root directory. Getting *root* path for *mock* is described at the top of this page, root path of an *lxc* can be obtained from ``mountinfo``.
 
-Michal Toman has proposed a reliable way of finding out that OS & package information must be read from ``/proc/[pid]/root``. The core_pattern helper needs to compare *inode* of "/" as visible by the helper and *inode* of ``/proc/[pid]/root``. If those two inodes differ, then the process has own root directory.
+Michal Toman has proposed a reliable way of finding out that OS & package information must be read from ``/proc/[pid]/root``. The core_pattern helper needs to compare *inode* of "/" as visible by the helper and *inode* of ``/proc/[pid]/root``. If those two inodes differ from each other, then the crashing process has own root directory.
 
 Docker has own file system, thus ABRT must figure out that the crashing process has been running in a docker container and save information about the container to be able to run **rpm -qf** in its *"post-processing"*. Also *systemd-nspawn* by default clear any changes made to the root when container exits.
 
@@ -213,4 +213,4 @@ user : unknown
 
 ABRT can get **CONTAINER ID** from ``mountinfo`` (update 2015-02-11: a containerized process has ``container_uuid`` environment variable set to **CONTAINER ID**, or ``HOSTNAME`` is set to a shorter version of **CONTAINER ID**) and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run -i -t $(container_image) rpm -qf --qf "%{name} %{version} %{release} %{epoch} %{arch}" $(executable)``.
 
-Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one process. Also taking into account the fact that a docker image is read-only (docker rollbacks all the changes made by processes when the container exits), ABRT must collect all information at crash time, otherwise some crucial information might get lost. The same apply for *systemd-nspawn* because its containers are *"volatile"* by default.
+Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one running process. Also taking into account the fact that a docker image is read-only (docker rollbacks all the changes made by processes when the container exits), ABRT must collect all information (including rpm package data) at crash time, otherwise some crucial information might get lost. The same apply for *systemd-nspawn* because its containers are *"volatile"* by default.
