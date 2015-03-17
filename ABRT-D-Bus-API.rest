@@ -39,13 +39,13 @@ org.freedesktop.Problems.Entry
     id
        problem ID (file system path)
 
-    owner
+    owner (UID, username)
       some of the information may be accessible only to the owner or super user. (2015-03-16 only the owner and super users have access to crash data)
 
     type 
       CCpp, Python, Kerneloops, Java, Ruby
 
-    time 
+    time (UNIX timestamp)
       the first occurrence of the problem
 
     count 
@@ -60,8 +60,11 @@ org.freedesktop.Problems.Entry
     component 
       package name for executable
 
-    uid
-      problem uid
+    uuid
+      problem uuid
+      
+    duphash
+      problem duphash
 
     reports
       a{ss} Title, URL
