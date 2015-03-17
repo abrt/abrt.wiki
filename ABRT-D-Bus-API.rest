@@ -36,11 +36,14 @@ org.freedesktop.Problems
 org.freedesktop.Problems.Entry
  - implements *org.freedesktop.DBus.Properties* and provides these properties:
 
+    id
+       problem ID (file system path)
+
     owner
       some of the information may be accessible only to the owner or super user. (2015-03-16 only the owner and super users have access to crash data)
 
     type 
-      CCpp, Python, Kerneloops
+      CCpp, Python, Kerneloops, Java, Ruby
 
     time 
       the first occurrence of the problem
