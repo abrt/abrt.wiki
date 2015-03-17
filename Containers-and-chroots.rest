@@ -84,6 +84,8 @@ The core_pattern helper stores caught core dump files along with other collected
 
 To allow the core_pattern helper to create ``/var/tmp/abr`` directory with correct SELinux labels this upstream commit https://github.com/fedora-selinux/selinux-policy/commit/9c8e65c58e276b9069c02f1ac938c47dca464d72 must be shipped with selinux-policy package.
 
+The problem directories created by the standalone hook will not be reportable by ABRT because the directories will miss some information created by abrtd immediately after the detection.
+
 ABRT Docker image
 ~~~~~~~~~~~~~~~~~
 There is a couple of problems that we have to overcome in order to be able to make a Docker image for ABRT.
