@@ -84,7 +84,7 @@ The core_pattern helper stores caught core dump files along with other collected
 
 To allow the core_pattern helper to create ``/var/tmp/abr`` directory with correct SELinux labels this upstream commit https://github.com/fedora-selinux/selinux-policy/commit/9c8e65c58e276b9069c02f1ac938c47dca464d72 must be shipped with selinux-policy package.
 
-The problem directories created by the standalone hook will not be reportable by ABRT because the directories will miss some information created by abrtd immediately after the detection.
+The problem directories created by the standalone hook will not be reportable by ABRT because the directories will miss some information created by *abrtd* immediately after the detection. This problem addresses the ABRT Docker image which runs *abrtd*.
 
 ABRT Docker image
 ~~~~~~~~~~~~~~~~~
@@ -124,7 +124,7 @@ Kernel oopses
   ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald (``-v /var/log:/var/log``).
 
 Uncaught Python, Java and Ruby exceptions
-  The relevant ABRT problem hooks must be installed in client containers because those hooks integrate themselves into the runtime. 
+  The relevant ABRT problem hooks must be installed in client containers because those hooks integrate themselves into the runtime. **Shall we install the python hook on hosts from the container?**
 
 RPM data
   An ABRT container cannot run **rpm -qf $crashed_binar** in containers but the container can run it on host if the container is privileged and has mounted host's / to /host (``-v /:/host``).
