@@ -103,3 +103,20 @@ org.freedesktop.Problems.EntryItem
 
  - method *GetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
  - method *SetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
+
+
+jfilak's brain dump
+-------------------
+- org.freedesktop.problems.PossibleWorkflows() - returns a list of (id, summary, description)
+- org.freedesktop.problems.CreateWorkflow($id) -> org.freedesktop.problems.ReportClient
+- org.freedesktop.problems.ReportClient.Run()
+- org.freedesktop.problems.ReportClient.Terminate()
+- org.freedesktop.problems.ReportClient.Ask signal
+- org.freedesktop.problems.ReportClient.AskYesNo signal
+- org.freedesktop.problems.ReportClient.AskYesNoYesforever signal
+- org.freedesktop.problems.ReportClient.AskPassword signal
+- org.freedesktop.problems.ReportClient.Alert signal
+- org.freedesktop.problems.ReportClient.Progress signal
+- org.freedesktop.problems.ReportClient.Finished signal
+
+
