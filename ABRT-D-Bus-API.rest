@@ -104,6 +104,11 @@ org.freedesktop.Problems.EntryItem
  - method *GetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
  - method *SetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
 
+The API for Reporting
+---------------------
+We can either wrap the entire reporting process in D-Bus calls, so we would need to wrap the Client API and few more things. In this scenario `abrt-dbus` runs reporters, so there might a security issue (any package can install an event definition file recognized by libreport and used to run custom scripts) which can be resolved by setting UID to caller's uid but this would prevent the reporters from direct filesystem access which we need for **collect_** events. Or we can run the reporters in reporter's context and provide only the "Access" d-Bus API, but we run into the filesystem issue again.
+
+
 
 jfilak's brain dump
 -------------------
