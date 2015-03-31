@@ -111,6 +111,14 @@ We can either wrap the entire reporting process in D-Bus calls, so we would need
 The former scenario without using caller's uid has the opposite filessytem issue. The **collect_** events need to be run in caller's context because those event scripts might want to make copies of configuration files from caller's home:
 https://github.com/abrt/abrt/blob/master/src/plugins/vimrc_event.conf
 
+Lack of **$HOME** can be easily overcome by the following shell line
+
+.. code:: bash
+
+   HOME=$(getent passwd "`cat uid`" | cut -d: -f6)
+
+but some files system configurations don't allow root to access files in user's home.
+
 jfilak's brain dump
 -------------------
 - org.freedesktop.problems.PossibleWorkflows() - returns a list of (id, summary, description)
