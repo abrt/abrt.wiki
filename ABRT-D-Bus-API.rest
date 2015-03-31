@@ -108,7 +108,7 @@ The API for Reporting
 ---------------------
 We can either wrap the entire reporting process in D-Bus calls, so we would need to wrap the Client API and few more things. In this scenario `abrt-dbus` runs libreport's reporters with root permissions, so there might be a security issue (any package can install an event definition file recognized by libreport and used to run custom scripts) which can be resolved by setting UID to caller's uid but this would prevent the reporters from direct filesystem access which we need for **collect_** events. Or we can run the reporters in reporter's context and provide only the "Access" d-Bus API, but we run into the filesystem issue again.
 
-The former scenario without using caller's uid has the opposite problem. The **collect_** events need to be run in caller's context because those event scripts might want to make copies of configuration files from caller's home:
+The former scenario without using caller's uid has the opposite filessytem issue. The **collect_** events need to be run in caller's context because those event scripts might want to make copies of configuration files from caller's home:
 https://github.com/abrt/abrt/blob/master/src/plugins/vimrc_event.conf
 
 jfilak's brain dump
