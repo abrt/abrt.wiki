@@ -119,8 +119,8 @@ Lack of **$HOME** can be easily overcome by the following shell line
 
 but some files system configurations don't allow root to access files in user's home.
 
-jfilak's brain dump
--------------------
+Reporting API Reference
+-----------------------
 org.freedesktop.problems
   Methods
     - PossibleWorkflows(problem_id) - returns a list of (wf_id, summary, description)
@@ -161,4 +161,11 @@ org.freedesktop.problems.ReportEvent
     - ExcludeBinaryItems
     - MinimalRating
     - ReviewElements
+    - Configuration 
 
+org.freedesktop.problems.ReportEventConfig
+  Properties
+    - Name
+    - Description
+
+How to 
