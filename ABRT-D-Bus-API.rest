@@ -119,7 +119,7 @@ Lack of **$HOME** can be easily overcome by the following shell line
 
 but some files system configurations don't allow root to access files in user's home.
 
-The latter scenario is more secure but then we probably need two D-Bus services because of Cockpit where we have to enable problems reporting from Javascript based web application. Thus we need the actual D-Bus API providing data and sitting on 'System' bus and the new Reporting API opening Bugzilla bugs and sitting on 'Session' bus.
+The latter scenario is more secure but then we probably need two D-Bus services because of Cockpit where we have to enable problems reporting from a Javascript based web application. Hence, we need the actual D-Bus API providing data and sitting on 'System' bus and the new Reporting API opening Bugzilla bugs and sitting on 'Session' bus. However this scenario doesn't resolve the file system issue for **collect_*** events. These events are regular shell scripts using *cp* and *redirecting of stdout to files* in the problem directory. We need either to retain direct file system access or develop a command line helper which would mitigate the pain of not having the direct file system access.
 
 Reporting API Reference
 -----------------------
