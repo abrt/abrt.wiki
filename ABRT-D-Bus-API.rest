@@ -168,4 +168,4 @@ org.freedesktop.problems.ReportEventConfig
     - Name
     - Description
 
-How to 
+How to enable the Reporting API users to pass user's configuration to the reporting client.
