@@ -121,16 +121,44 @@ but some files system configurations don't allow root to access files in user's 
 
 jfilak's brain dump
 -------------------
-- org.freedesktop.problems.PossibleWorkflows() - returns a list of (id, summary, description)
-- org.freedesktop.problems.CreateWorkflow($id) -> org.freedesktop.problems.ReportClient
-- org.freedesktop.problems.ReportClient.Run()
-- org.freedesktop.problems.ReportClient.Terminate()
-- org.freedesktop.problems.ReportClient.Ask signal
-- org.freedesktop.problems.ReportClient.AskYesNo signal
-- org.freedesktop.problems.ReportClient.AskYesNoYesforever signal
-- org.freedesktop.problems.ReportClient.AskPassword signal
-- org.freedesktop.problems.ReportClient.Alert signal
-- org.freedesktop.problems.ReportClient.Progress signal
-- org.freedesktop.problems.ReportClient.Finished signal
+org.freedesktop.problems
+  Methods
+    - PossibleWorkflows(problem_id) - returns a list of (wf_id, summary, description)
+    - InitializeReporting(problem_id, wf_id) -> org.freedesktop.problems.ReportClient
 
+org.freedesktop.problems.ReportClient
+  Methods
+    - Run()
+    - Terminate()
+
+  Properties
+    - Events
+    - SelectedEvent property -> org.freedesktop.problems.ReportEvent
+    - ExcludedElements property
+
+  Signals
+    - Ask(message, Prompt path)
+    - AskYesNo(message, Prompt path)
+    - AskYesNoYesforever(message, Prompt path)
+    - AskPassword(message, Prompt path)
+    - Alert(message)
+    - Progress(message)
+    - Finished(type = {event | process})
+
+org.freedesktop.problems.Prompt
+  Methods
+    - Dismiss()
+    - Reply(variant)
+
+org.freedesktop.problems.ReportEvent
+  Properties
+    - Name
+    - DisplayName
+    - RequiresItems
+    - ExcludeItemsByDefault
+    - IncludeItemsByDefault
+    - ExcludeItemsAlways
+    - ExcludeBinaryItems
+    - MinimalRating
+    - ReviewElements
 
