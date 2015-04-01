@@ -106,9 +106,9 @@ org.freedesktop.Problems.EntryItem
 
 The API for Reporting
 ---------------------
-We can either wrap the entire reporting process in D-Bus calls, so we would need to wrap the Client API and few more things. In this scenario `abrt-dbus` runs libreport's reporters with root permissions, so there might be a security issue (any package can install an event definition file recognized by libreport and used to run custom scripts) which can be resolved by setting UID to caller's uid but this would prevent the reporters from direct filesystem access which we need for **collect_** events. Or we can run the reporters in reporter's context and provide only the "Access" d-Bus API, but we run into the filesystem issue again.
+We can either wrap the entire reporting process in D-Bus calls, so we would need to wrap the Client API and few more things. In this scenario `abrt-dbus` runs libreport's reporters with root permissions, so there might be a security issue (any package can install an event definition file recognized by libreport and used to run custom scripts) which can be resolved by setting UID to caller's uid but this would prevent the reporters from direct file system access which we need for **collect_*** events. Or we can run the reporters in reporter's context and provide only the "Access" d-Bus API, but we run into the file system issue again.
 
-The former scenario without using caller's uid has the opposite filessytem issue. The **collect_** events need to be run in caller's context because those event scripts might want to make copies of configuration files from caller's home:
+The former scenario without using caller's uid has the opposite file system issue. The **collect_*** events need to be run in caller's context because those event scripts might want to make copies of configuration files from caller's home:
 https://github.com/abrt/abrt/blob/master/src/plugins/vimrc_event.conf
 
 Lack of **$HOME** can be easily overcome by the following shell line
@@ -118,6 +118,8 @@ Lack of **$HOME** can be easily overcome by the following shell line
    HOME=$(getent passwd "`cat uid`" | cut -d: -f6)
 
 but some files system configurations don't allow root to access files in user's home.
+
+We probably need two D-Bus services because of Cockpit where we have to enable problems reporting from Javascript based web application. Thus we need the actual D-Bus API providing data and sitting on 'System' bus and the new Reporting API sitting on 'Session' bus.
 
 Reporting API Reference
 -----------------------
