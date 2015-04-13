@@ -18,7 +18,10 @@ org.freedesktop.Problems
 
       - My : only current users problems
       - System : all problems except my (or all problems without any exception)
-      - UID = $NUMBER : (this could be achieved in different way -> on clients side, because we are going to drop support for methods such FindProblemByElementInTimeRange())
+      - UID = $NUMBER : (this could be achieved in different way -> on clients side, because we  are going to drop support for methods such FindProblemByElementInTimeRange())
+      - ONLY Complete
+      - ONLY Reportable
+
     - message : a message describing the returned list, provides and explanation why the user see only the limited list of problems when autorization fails
   - signal *NewProblemDetected* or keep the current name *Crash*
 
