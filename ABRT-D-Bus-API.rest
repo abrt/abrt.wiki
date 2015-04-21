@@ -26,7 +26,7 @@ Policy
 The DML API
 ------------
 org.freedesktop.Problems
- - method *GetProblems([in] selector, [out] message)*
+  - method *GetProblems([in] selector, [out] message)*
 
     - returns a list of org.freedesktop.Problems.Entry object paths
     - selector : list of tuples (Type, Variant)
@@ -39,6 +39,7 @@ org.freedesktop.Problems
       - ONLY Reportable
 
     - message : a message describing the returned list, provides and explanation why the user see only the limited list of problems when autorization fails
+
   - signal *NewProblemDetected* or keep the current name *Crash*
 
     - needs to have these arguments in case where all data members are accessible only to the problem owner and super user
@@ -49,7 +50,7 @@ org.freedesktop.Problems
       - uuid : for the ignored problems feature (2015-03-16 : unnecessary argument)
       - duphash : for ignored problems feature (2015-03-16 : unnecessary argument)
 
-  *Note: Crash signal works fine*
+    - *Note: Crash signal works fine*
 
 org.freedesktop.Problems.Entry
 * implements *org.freedesktop.DBus.Properties* and provides these properties:
