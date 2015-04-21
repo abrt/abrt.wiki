@@ -11,13 +11,13 @@ Goals
 2. Let root own the problem directories
 3. Prevent regular users from access to some problem elements (var_log_messages, sosreport)
 4. Interpret some data (e.g. if not-reportable element exists the problem cannot be reported)
- * not-reportable -> cannot be reported
- * count -> complete problem
- * remote -> a problem from another machine
- * *reported_to -> reported*
+  * not-reportable -> cannot be reported
+  * count -> complete problem
+  * remote -> a problem from another machine
+  * *reported_to -> reported*
 5. Enable reporting through D-Bus
 6. Get rid of implicit PolKit actions (GetAllProblems() needs authorization)
- * This goal requires to implement some session mechanism
+  * This goal requires to implement some session mechanism
 
 Policy
 ------
@@ -122,14 +122,14 @@ org.freedesktop.Problems.Entry
 org.freedesktop.Problems.EntryItem
  - implements *org.freedesktop.DBus.Properties*
 
-  name
-    basename $filepath
+   name
+     basename $filepath
 
-  size
-    file size
+   size
+     file size
 
-  type
-    mime type or DBus variable type ??? (mime-type would be efficient for user queries)
+   type
+     mime type or DBus variable type ??? (mime-type would be efficient for user queries)
 
  - method *GetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
  - method *SetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
