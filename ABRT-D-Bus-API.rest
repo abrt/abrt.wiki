@@ -3,14 +3,30 @@ Revised Problem DBus API
 
 The current DBus API is a C style set of functions but DBus is designed for objective APIs, therefore our API looks inconsistently and is hard to understand. User programmers cannot benefit from DBus binding generators because the API doesn't provide right features like DBus.Properties. The revised DBus API should utilize the best practices used for designing DBus API to provide natural and easy to use API.
 
-Notes:
+Notes: https://github.com/abrt/abrt/issues/551
 
-https://github.com/abrt/abrt/issues/551
+Goals
+-----
+1. Get rid of direct file system access
+2. Let root own the problem directories
+3. Prevent regular users from access to some problem elements (var_log_messages, sosreport)
+4. Interpret some data (e.g. if not-reportable element exists the problem cannot be reported)
+ * not-reportable -> cannot be reported
+ * count -> complete problem
+ * remote -> a problem from another machine
+ * *reported_to -> reported*
+5. Enable reporting through D-Bus
+6. Get rid of implicit PolKit actions (GetAllProblems() needs authorization)
+ * This goal requires to implement some session mechanism
 
-Types:
+Policy
+------
+1. Avoid too many D-Bus round trips (use SIMD approach).
 
+The DML API
+------------
 org.freedesktop.Problems
-  - method *GetProblems([in] selector, [out] message)*
+ - method *GetProblems([in] selector, [out] message)*
 
     - returns a list of org.freedesktop.Problems.Entry object paths
     - selector : list of tuples (Type, Variant)
@@ -35,15 +51,17 @@ org.freedesktop.Problems
 
   *Note: Crash signal works fine*
 
-
 org.freedesktop.Problems.Entry
- - implements *org.freedesktop.DBus.Properties* and provides these properties:
+* implements *org.freedesktop.DBus.Properties* and provides these properties:
+   
+   id
+     problem ID (file system path)
 
-    id
-       problem ID (file system path)
+    uid
+     some of the information may be accessible only to the owner or an administrator. (2015-03-16 only the owner and administrators have access to crash data)
 
-    owner (UID, username)
-      some of the information may be accessible only to the owner or super user. (2015-03-16 only the owner and super users have access to crash data)
+    username
+      translated uid
 
     type 
       CCpp, Python, Kerneloops, Java, Ruby
@@ -84,17 +102,24 @@ org.freedesktop.Problems.Entry
     comment
       user text
 
- - method *GetItems()*
+    is_remote
+      true if the proble directory was processed by `abrt-handle-upload`
 
-  - returns a list of org.freedesktop.Problems.EntryItem object paths
-  - all problem items
- 
- - signal *Changed*
+    is_reported
+      this is not trivial because there might be many reports such as ABRT server or DUPHASH
 
-  - what happened - deleted, changed owner, changed data
+    is_reportable
+      this also depends on a type of the reporter (a user can report the problem via mailx or logger but cannot report the problem to Bugzilla)
+
+* method *GetItems()*
+ * returns a list of org.freedesktop.Problems.EntryItem object paths
+ * all problem items 
+* signal *Changed*
+ * what happened - deleted, changed owner, changed data
   
 org.freedesktop.Problems.EntryItem
  - implements *org.freedesktop.DBus.Properties*
+
   name
     basename $filepath
 
