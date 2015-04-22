@@ -38,7 +38,7 @@ abrt-applet
   - count
   - not-reportable
   - cmdline
-  - environ
+  - environ (for GIO_LAUNCHED_DESKTOP_FILE and GIO_LAUNCHED_DESKTOP_FILE_PID)
   - pid
  - Crash
 
@@ -58,7 +58,7 @@ gnome-abrt
    - pkg_name
    - pkg_release
    - pkg_version
-   - environ
+   - environ (for GIO_LAUNCHED_DESKTOP_FILE and GIO_LAUNCHED_DESKTOP_FILE_PID)
    - pid
    - reported_to
  - GetProblemData()
@@ -117,6 +117,9 @@ org.freedesktop.Problems.Entry
     time (UNIX timestamp)
       the first occurrence of the problem
 
+    last_occurrence (UNIX timestamp)
+      the last occurrence
+
     count 
       a number of occurrences
 
@@ -128,6 +131,9 @@ org.freedesktop.Problems.Entry
 
     component 
       package name for executable
+
+    package
+      sssss - full name, epoch, name, version, release
 
     uuid
       problem uuid
@@ -159,27 +165,18 @@ org.freedesktop.Problems.Entry
     is_reportable
       this also depends on a type of the reporter (a user can report the problem via mailx or logger but cannot report the problem to Bugzilla)
 
-  - method *GetItems()*
-    - returns a list of org.freedesktop.Problems.EntryItem object paths
-    - all problem items 
+    desktop_file
+      the desktop file used to launch the application
+
+  - method *GetProblemData()*
+    - all problem items asits
+
+  - method *GetBinaryFiles()*
+    - accepts a list of element names and returns a list of file descriptors
 
   - signal *Changed*
     - what happened - deleted, changed owner, changed data
-  
-org.freedesktop.Problems.EntryItem
- - implements *org.freedesktop.DBus.Properties*
-
-   name
-     basename $filepath
-
-   size
-     file size
-
-   type
-     mime type or DBus variable type ??? (mime-type would be efficient for user queries)
-
- - method *GetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
- - method *SetData()* - Variable (string for text, array of bytes for octet, unix socket ???)
+ 
 
 The API for Reporting
 ---------------------
