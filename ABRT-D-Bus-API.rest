@@ -191,7 +191,7 @@ org.freedesktop.Problems.Entry
   - signal *Changed*
     - what happened - deleted, changed owner, changed data
  
-~~~~~
+~~~~
 abrt-applet
  create a proxy and populate the properties
  popup the notificiation
@@ -244,8 +244,7 @@ reporter-uploader
     create a proxy for the given problem id
     p.OpenElements([all elements]) -> [file descriptors]
     create an archive and upload it
-~~~~~
-
+~~~~
 
 The API for Reporting
 ---------------------
