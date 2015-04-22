@@ -87,6 +87,13 @@ org.freedesktop.Problems
 
     - message : a message describing the returned list, provides and explanation why the user see only the limited list of problems when autorization fails
 
+  - method *GetProblemData()*
+    - IN o
+    - OUT a{s(sits)}}
+    - returns the problem data for a single problem
+
+  - method *DeleteProblems($problem_object_path)*
+
   - signal *NewProblemDetected* or keep the current name *Crash*
 
     - needs to have these arguments in case where all data members are accessible only to the problem owner and super user
@@ -168,15 +175,77 @@ org.freedesktop.Problems.Entry
     desktop_file
       the desktop file used to launch the application
 
-  - method *GetProblemData()*
-    - all problem items asits
+    elements
+      list of all element names
 
-  - method *GetBinaryFiles()*
-    - accepts a list of element names and returns a list of file descriptors
+  - method *GetTextElements(TEXT)*
+
+  - method *OpenElements(TEXT)*
+
+  - method *SaveTextElements()*
+
+  - method *SaveElements()*
+
+  - method *RemoveElements()*
 
   - signal *Changed*
     - what happened - deleted, changed owner, changed data
  
+~~~~~
+abrt-applet
+ create a proxy and populate the properties
+ popup the notificiation
+
+
+abrt-cli
+ list:
+  GetProblems()
+      for each problem  
+          GetProblemData()
+          print problem data
+
+ status:
+  GetProblems()
+      for each problem create a proxy and populate the properties
+          if not p.is_reported and p.last_occurrence lower than required minimum
+              increment counter
+
+
+abrt-retrace-client
+ for the given problem id create a proxy and NOT populate the properties
+     p.GetTextElements(["os_info"]) -> ["os_info":"ID=fedora\nID_LIKE=fedora\n"]
+     p.OpenElements(["coredump"]) -> ["coredump":fd]
+     p.SaveTextElements(["backtrace":"free()", "vulnerability":"..."])
+
+
+gnome-abrt
+    GetProblems()
+        for each problem create a proxy and populate the properties and show the data
+
+    Details -> GetProblemData()
+
+    Delete -> DeleteProblems(["p1", "p2"])
+
+
+report-gtk
+ for the given problem id create a proxy and populate the properties
+     show the initiat screen
+     p.SaveTextElements(["comment":"I'm a comment"])
+     p.SaveElements(["screenshot1":fd1, "screencast1":fd2])
+     GetProblemData() for the secrete information review
+
+
+reproter-bugzilla
+    GetProblemData() for the given problem id (filter out elements from EXCLUDED_ELEMENTS env variable)
+    report the problem data
+
+
+reporter-uploader
+    create a proxy for the given problem id
+    p.OpenElements([all elements]) -> [file descriptors]
+    create an archive and upload it
+~~~~~
+
 
 The API for Reporting
 ---------------------
