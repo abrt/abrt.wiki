@@ -28,18 +28,18 @@ Current API Consumers
 abrt-applet
  - GetProblems()
  - GetInfo()
-  - time
-  - reported_to
-  - uid
-  - uuid
-  - duphash
-  - component
-  - package
-  - count
-  - not-reportable
-  - cmdline
-  - environ (for GIO_LAUNCHED_DESKTOP_FILE and GIO_LAUNCHED_DESKTOP_FILE_PID)
-  - pid
+   - time
+   - reported_to
+   - uid
+   - uuid
+   - duphash
+   - component
+   - package
+   - count
+   - not-reportable
+   - cmdline
+   - environ (for GIO_LAUNCHED_DESKTOP_FILE and GIO_LAUNCHED_DESKTOP_FILE_PID)
+   - pid
  - Crash
 
 gnome-abrt
@@ -73,42 +73,33 @@ abrt-cli
 The DML API
 ------------
 org.freedesktop.Problems
-  - method *GetProblems([in] selector, [out] message)*
-
-    - returns a list of org.freedesktop.Problems.Entry object paths
-    - selector : list of tuples (Type, Variant)
-    - we are not sure but we have to provide these selectors:
-
-      - My : only current users problems
-      - System : all problems except my (or all problems without any exception)
-      - UID = $NUMBER : (this could be achieved in different way -> on clients side, because we  are going to drop support for methods such FindProblemByElementInTimeRange())
-      - ONLY Complete
-      - ONLY Reportable
-
-    - message : a message describing the returned list, provides and explanation why the user see only the limited list of problems when autorization fails
-
-  - method *GetProblemData()*
-    - IN o
-    - OUT a{s(sits)}}
-    - returns the problem data for a single problem
-
-  - method *DeleteProblems($problem_object_path)*
-
-  - signal *NewProblemDetected* or keep the current name *Crash*
-
-    - needs to have these arguments in case where all data members are accessible only to the problem owner and super user
-
+ - method *GetProblems([in] selector, [out] message)*
+   - returns a list of org.freedesktop.Problems.Entry object paths
+   - selector : list of tuples (Type, Variant)
+   - we are not sure but we have to provide these selectors:
+     - My : only current users problems
+     - System : all problems except my (or all problems without any exception)
+     - UID = $NUMBER : (this could be achieved in different way -> on clients side, because we  are going to drop support for methods such FindProblemByElementInTimeRange())
+     - ONLY Complete
+     - ONLY Reportable
+   - message : a message describing the returned list, provides and explanation why the user see only the limited list of problems when autorization fails
+ - method *GetProblemData()*
+   - IN o
+   - OUT a{s(sits)}}
+   - returns the problem data for a single problem
+ - method *DeleteProblems($problem_object_path)*
+ - signal *NewProblemDetected* or keep the current name *Crash*
+   - needs to have these arguments in case where all data members are accessible only to the problem owner and super user
       - ID
       - owner
       - component (2015-03-16 : unnecessary argument)
       - uuid : for the ignored problems feature (2015-03-16 : unnecessary argument)
       - duphash : for ignored problems feature (2015-03-16 : unnecessary argument)
-
-    - *Note: Crash signal works fine*
+   - *Note: Crash signal works fine*
 
 org.freedesktop.Problems.Entry
   - implements *org.freedesktop.DBus.Properties* and provides these properties:
-   
+
     id
       problem ID (file system path)
 
@@ -118,7 +109,7 @@ org.freedesktop.Problems.Entry
     username
       translated uid
 
-    type 
+    type
       CCpp, Python, Kerneloops, Java, Ruby
 
     time (UNIX timestamp)
@@ -127,7 +118,7 @@ org.freedesktop.Problems.Entry
     last_occurrence (UNIX timestamp)
       the last occurrence
 
-    count 
+    count
       a number of occurrences
 
     executable
@@ -136,7 +127,7 @@ org.freedesktop.Problems.Entry
     command_line_arguments
       command line arguments
 
-    component 
+    component
       package name for executable
 
     package
@@ -144,7 +135,7 @@ org.freedesktop.Problems.Entry
 
     uuid
       problem uuid
-      
+
     duphash
       problem duphash
 
@@ -190,61 +181,68 @@ org.freedesktop.Problems.Entry
 
   - signal *Changed*
     - what happened - deleted, changed owner, changed data
- 
-~~~~
-abrt-applet
- create a proxy and populate the properties
- popup the notificiation
 
+Usage examples
+--------------
 
-abrt-cli
- list:
-  GetProblems()
-      for each problem  
-          GetProblemData()
-          print problem data
+abrt-applet:
+.. code::
+    create a proxy and populate the properties
+    popup the notificiation
 
- status:
-  GetProblems()
-      for each problem create a proxy and populate the properties
-          if not p.is_reported and p.last_occurrence lower than required minimum
-              increment counter
+abrt-cli list:
+.. code::
+    GetProblems()
+        for each problem GetProblemData()
+        print problem data
 
+abrt-cli status:
+.. code::
+    GetProblems()
+        for each problem create a proxy and populate the properties
+            if not p.is_reported and p.last_occurrence lower than required minimum
+                increment counter
 
 abrt-retrace-client
- for the given problem id create a proxy and NOT populate the properties
-     p.GetTextElements(["os_info"]) -> ["os_info":"ID=fedora\nID_LIKE=fedora\n"]
-     p.OpenElements(["coredump"]) -> ["coredump":fd]
-     p.SaveTextElements(["backtrace":"free()", "vulnerability":"..."])
+.. code::
+    for the given problem id create a proxy and NOT populate the properties
+        p.GetTextElements(["os_info"]) -> ["os_info":"ID=fedora\nID_LIKE=fedora\n"]
+        p.OpenElements(["coredump"]) -> ["coredump":fd]
+        p.SaveTextElements(["backtrace":"free()", "vulnerability":"..."])
 
-
-gnome-abrt
+gnome-abrt view:
+.. code::
     GetProblems()
         for each problem create a proxy and populate the properties and show the data
 
+gnome-abrt Details:
+.. code::
     Details -> GetProblemData()
 
+gnome-abrt Delete:
+.. code::
     Delete -> DeleteProblems(["p1", "p2"])
 
-
 report-gtk
- for the given problem id create a proxy and populate the properties
-     show the initiat screen
-     p.SaveTextElements(["comment":"I'm a comment"])
-     p.SaveElements(["screenshot1":fd1, "screencast1":fd2])
-     GetProblemData() for the secrete information review
-
+.. code::
+    for the given problem id create a proxy and populate the properties
+        show the initial screen
+        p.SaveTextElements(["comment":"I'm a comment"])
+        p.SaveElements(["screenshot1":fd1, "screencast1":fd2])
+        GetProblemData() for the secrete information review
 
 reproter-bugzilla
+.. code::
     GetProblemData() for the given problem id (filter out elements from EXCLUDED_ELEMENTS env variable)
+    OpenElements() for the binary elements if configured
     report the problem data
 
 
 reporter-uploader
+.. code::
     create a proxy for the given problem id
     p.OpenElements([all elements]) -> [file descriptors]
     create an archive and upload it
-~~~~
 
 The API for Reporting
 ---------------------
@@ -305,7 +303,7 @@ org.freedesktop.problems.ReportEvent
     - ExcludeBinaryItems
     - MinimalRating
     - ReviewElements
-    - Configuration 
+    - Configuration
 
 org.freedesktop.problems.ReportEventConfig
   Properties
@@ -313,3 +311,4 @@ org.freedesktop.problems.ReportEventConfig
     - Description
 
 How to enable the Reporting API users to pass user's configuration to the reporting client.
+
