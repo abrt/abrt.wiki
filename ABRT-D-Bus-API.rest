@@ -26,8 +26,8 @@ Policy
 Current API Consumers
 ---------------------
 abrt-applet
-- GetProblems()
-- GetInfo()
+* GetProblems()
+* GetInfo()
   - time
   - reported_to
   - uid
@@ -40,11 +40,12 @@ abrt-applet
   - cmdline
   - environ (for GIO_LAUNCHED_DESKTOP_FILE and GIO_LAUNCHED_DESKTOP_FILE_PID)
   - pid
-- Crash
+* Crash
 
 gnome-abrt
-- GetProblems(), GetForeignProblems()
-- GetInfo()
+* GetProblems()
+* GetForeignProblems()
+* GetInfo()
   - component
   - executable
   - cmdline
@@ -61,14 +62,14 @@ gnome-abrt
   - environ (for GIO_LAUNCHED_DESKTOP_FILE and GIO_LAUNCHED_DESKTOP_FILE_PID)
   - pid
   - reported_to
-- GetProblemData()
-- ChownProblemDir()
-- DeleteProblem()
+* GetProblemData()
+* ChownProblemDir()
+* DeleteProblem()
 
 abrt-cli
-- GetProblems()
-- GetProblemData()
-- TestElementExists()
+* GetProblems()
+* GetProblemData()
+* TestElementExists()
 
 The DML API
 ------------
