@@ -114,7 +114,7 @@ org.freedesktop.Problems.Entry
     type
       CCpp, Python, Kerneloops, Java, Ruby
 
-    time (UNIX timestamp)
+    detected (UNIX timestamp)
       the first occurrence of the problem
 
     last_occurrence (UNIX timestamp)
