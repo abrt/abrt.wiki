@@ -74,12 +74,13 @@ abrt-cli
 The DML API
 ------------
 org.freedesktop.Problems
- - method *GetProblems([in] selector, [out] message)*
+ - method *GetProblems()*
+   - The selectors are not needed - users should get all problem they can see (2015-04-27)
    - returns a list of org.freedesktop.Problems.Entry object paths
    - selector : list of tuples (Type, Variant)
    - we are not sure but we have to provide these selectors:
      - My : only current users problems
-     - System : all problems except my (or all problems without any exception)
+     - Others : all problems except my (or all problems without any exception)
      - UID = $NUMBER : (this could be achieved in different way -> on clients side, because we  are going to drop support for methods such FindProblemByElementInTimeRange())
      - ONLY Complete
      - ONLY Reportable
