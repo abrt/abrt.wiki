@@ -3,9 +3,8 @@ Revised Problem DBus API
 
 The current DBus API is a C style set of functions but DBus is designed for objective APIs, therefore our API looks inconsistently and is hard to understand. User programmers cannot benefit from DBus binding generators because the API doesn't provide right features like DBus.Properties. The revised DBus API should utilize the best practices used for designing DBus API to provide natural and easy to use API.
 
-Notes:
-* https://github.com/abrt/abrt/issues/551
-* https://github.com/abrt/abrt/tree/dbus_problems_service_v2
+Notes: https://github.com/abrt/abrt/issues/551
+Development branch: https://github.com/abrt/abrt/tree/dbus_problems_service_v2
 
 Goals
 -----
