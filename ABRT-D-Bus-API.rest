@@ -7,6 +7,8 @@ Notes: https://github.com/abrt/abrt/issues/551
 
 Development branch: https://github.com/abrt/abrt/tree/dbus_problems_service_v2
 
+We need to port all abrt/libreport tools to use the D-Bus service to access problem data because we need more subtle access control (e.g. we need to prevent users from access to dmesg while keeping them able to report the problem)
+
 Goals
 -----
 1. Get rid of direct file system access
