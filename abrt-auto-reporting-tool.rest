@@ -1,0 +1,188 @@
+abrt-auto-reporting tool
+========================
+
+`abrt-auto-reporting` tool is used to get or modify the automatic reporting
+option values.
+
+We can divide the tool functionality into two parts. The first is related to
+auto reporting itself and the second one is about authentication of the
+reports.
+
+Get, enable or disable the auto reporting
+-----------------------------------------
+
+To get current setting of the auto reporting use `abrt-auto-reporting` without
+parameters. `abrt-auto-reporting` gets the current value from
+`/etc/abrt/abrt.conf` (key value parameter `'AutoreportingEnabled'`).
+
+Example:
+
+    $ abrt-auto-reporting
+    disabled
+
+In this case the auto reporting is disabled. It means user have to report the
+detect problems manually.
+In the case the auto reporting is enabled ABRT uploads an uReport which was
+generated for a detected problem immediately after the detection phase.
+
+To set or modify the auto reporting setting run `abrt-auto-reporting` with one
+parameter. Parameter `enabled | yes | 1 | on` turns the auto reporting on.
+Parameter `disabled | no | 0 | off` turns the auto reporting off.
+
+Example:
+
+    # abrt-auto-reporting enabled
+
+The command from the example above turns the auto reporting on. You have to run
+the command as a root because it modifies the `/etc/abrt/abrt.conf`.
+
+The changes will take effect immediately without necessity to restart any ABRT
+process and will be persistent.
+
+Set or modify an authentication method for the reporting
+--------------------------------------------------------
+There are several optional authentication:
+
+* **Anonymous reporting**
+
+    No authentication is used. Turns the authentication off by clearing both
+    `'SSLClientAuth'` and `'HTTPAuth`' configuration options in
+    `/etc/libreport/plugins/ureport.conf`.
+
+    Example:
+
+        # abrt-auto-reporting --anonymous
+
+* **RHTS credentials**
+
+    In this case is used Red Hat Customer Portal credentials.
+
+    Example:
+
+         # abrt-auto-reporting --username USERNAME --password PASSWORD
+
+    The example above turns HTTP Authentication on by setting `'HTTPAuth'`
+    configuration option to **rhts-credentials** in `/etc/libreport/plugins/ureport.conf`
+    and storing `USERNAME` and `PASSWORD` in `/etc/libreport/plugins/rhtsupport.conf`
+    Also turns the SSL Client Authentication off, because these methods cannot be
+    used together.
+
+* **RHSM**
+
+    RH subscription management consumer certificate is used for
+    authentication. A path where the consumer certificate stored in
+    `/etc/rhsm/rhsm.conf` (key value parametr `'consumerCertDir'`).
+    The certificate are stored in `/etc/pki/consumer` by default.
+
+    Example:
+
+         # abrt-auto-reporting --certificate rhsm
+
+    It turns on the authentication by rhsm consumer certificate and also turns
+    the HTTP Authentication off, because these methods cannot be used together.
+
+* **Puppet**
+
+    Puppet certificate is used. The tool gets the certificate by running
+    `puppet config print hostcert` and key by running `puppet config print
+    hostprivkey`. This also turns the SSL Client Authentication off.
+
+    Example:
+
+         # abrt-auto-reporting --certificate puppet
+
+* **Custom certificate**
+
+    The user can also use a custom certificate by defining the cert path and
+    key path in parameter certificate. The cert and key has to be separate by
+    colon.
+
+    Example:
+
+         # abrt-auto-reporting --certificate /path/to/cert.pem:/path/to/key.pem
+
+    In the example above the client starts using cert `/path/to/cert.pem` and
+    key `/path/to/key.pem`. This turns the SSL Client Authentication off.
+
+What URL is used to uReport server
+----------------------------------
+Which URL is used for reporting depends on the selected type of authentication
+if 'URL' option in `/etc/libreport/plugin/ureport.conf` is not defined. If the
+URL is defined, it's always used as URL to the uReport server and it does not
+matter on the selected type of authentication.
+
+For better understanding the issue have a look at the tables bellow.
+
+The `'URL'` is not set in the conf file. Using default URL to the uReport server.
+
++---------------------+---------------------------------------------------------+
+| authentication type | using URL                                               |
++=====================+=========================================================+
+| none (anonymous)    | https://retrace.fedoraproject.org/faf                   |
++---------------------+---------------------------------------------------------+
+| RHTS credentials    | https://api.access.redhat.com/rs/telemetry/abrt         |
++---------------------+---------------------------------------------------------+
+| RHSM                | https://cert-api.access.redhat.com/rs/telemetry/abrt    |
++---------------------+---------------------------------------------------------+
+| Puppet              | https://retrace.fedoraproject.org/faf                   |
++---------------------+---------------------------------------------------------+
+| Custom certificate  | https://retrace.fedoraproject.org/faf                   |
++---------------------+---------------------------------------------------------+
+
+The `URL` is set to https://ureport.server.org.
+
++---------------------+---------------------------------------------------------+
+| authentication type | using URL                                               |
++=====================+=========================================================+
+| none (anonymous)    | https://ureport.server.org                              |
++---------------------+---------------------------------------------------------+
+| RHTS credentials    | https://ureport.server.org                              |
++---------------------+---------------------------------------------------------+
+| RHSM                | https://ureport.server.org                              |
++---------------------+---------------------------------------------------------+
+| Puppet              | https://ureport.server.org                              |
++---------------------+---------------------------------------------------------+
+| Custom certificate  | https://ureport.server.org                              |
++---------------------+---------------------------------------------------------+
+
+Attaching `'auth'` object to the uReport
+--------------------------------------
+If the `'IncludeAuthData'` parameter is not defined in
+`'/etc/libreport/plugins/ureport.conf'`, there is a default behavior of attaching
+`'auth'` object to the uReport. If some authentication method is used, the `'auth'`
+object is attached to the uReport otherwise it isn't.
+
+For better understanding there is a table which clarifies the issue.
+
+The `'IncludeAuthData'` is not defined in the conf file.
+
++---------------------+----------------------------------------+
+| authentication type | attaching the 'auth' object to uReport |
++=====================+========================================+
+| none (anonymous)    | no                                     |
++---------------------+----------------------------------------+
+| RHTS credentials    | yes                                    |
++---------------------+----------------------------------------+
+| RHSM                | yes                                    |
++---------------------+----------------------------------------+
+| Puppet              | yes                                    |
++---------------------+----------------------------------------+
+| Custom certificate  | yes                                    |
++---------------------+----------------------------------------+
+
+If the `'IncludeAuthData'` is defined, the defined value is always used.
+For example the `'IncludeAuthData'` is set to `'no'`.
+
++---------------------+----------------------------------------+
+| authentication type | attaching the 'auth' object to uReport |
++=====================+========================================+
+| none (anonymous)    | no                                     |
++---------------------+----------------------------------------+
+| RHTS credentials    | no                                     |
++---------------------+----------------------------------------+
+| RHSM                | no                                     |
++---------------------+----------------------------------------+
+| Puppet              | no                                     |
++---------------------+----------------------------------------+
+| Custom certificate  | no                                     |
++---------------------+----------------------------------------+
