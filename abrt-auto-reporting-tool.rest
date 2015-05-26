@@ -22,7 +22,7 @@ parameters. `abrt-auto-reporting` gets the current value from
 ```
 In this case the auto reporting is disabled. It means the user has to report the
 detected problems manually.
-In the case the auto reporting is enabled ABRT uploads an uReport which was
+In the case the auto reporting is enabled ABRT uploads a uReport which was
 generated for a detected problem immediately after the detection phase.
 
 To get full information about current setting of the auto reporting including authentication use parameter `-v`.
@@ -46,9 +46,9 @@ Parameter `disabled | no | 0 | off` turns the auto reporting off.
     # abrt-auto-reporting enabled
 ```
 The command from the example above turns the auto reporting on. You have to run
-the command as a root because it modifies the `/etc/abrt/abrt.conf`.
+the command as a root because it modifies `/etc/abrt/abrt.conf`.
 
-The changes will take effect immediately without necessity to restart any ABRT
+The changes will take effect immediately without the need to restart any ABRT
 process and will be persistent.
 
 Set or modify an authentication method for the reporting
@@ -80,17 +80,17 @@ Also turns the SSL Client Authentication off, because these methods cannot be
 used together.
 
 RHSM
-    RH subscription management consumer certificate is used for
-    authentication. A path where the consumer certificate stored in
+    Red Hat subscription management consumer certificate is used for
+    authentication. The path of the consumer certificate is stored in
     `/etc/rhsm/rhsm.conf` (key value parametr `'consumerCertDir'`).
-    The certificate are stored in `/etc/pki/consumer` by default.
+    The certificate is stored in `/etc/pki/consumer` by default.
 
 *Example:*
 ```
     # abrt-auto-reporting --certificate rhsm
 ```
 
-It turns on the authentication by rhsm consumer certificate and also turns
+Turns on the authentication using rhsm consumer certificate and also turns
 the HTTP Authentication off, because these methods cannot be used together.
 
 Puppet
@@ -105,7 +105,7 @@ Puppet
 
 Custom certificate
     The user can also use a custom certificate by defining the cert path and
-    key path in parameter certificate. The cert and key has to be separate by
+    key path in parameter certificate. The cert and key has to be separated by
     colon.
 
 *Example:*
@@ -118,12 +118,12 @@ key `/path/to/key.pem`. This turns the HTTP Authentication off.
 
 What URL is used to uReport server
 ----------------------------------
-Which URL is used for reporting depends on the selected type of authentication
+Which URL is used for reporting depends on the selected type of authentication,
 if 'URL' option in `/etc/libreport/plugin/ureport.conf` is not defined. If the
-URL is defined, it's always used as URL to the uReport server and it does not
-matter on the selected type of authentication.
+URL is defined, it's always used as URL for the uReport server no matter what
+type of authentication is selected.
 
-For better understanding the issue have a look at the tables bellow.
+For better understanding the issue please see the tables below.
 
 The `'URL'` is not set in the conf file. Using default URL to the uReport server.
 
@@ -161,10 +161,10 @@ Attaching `'auth'` object to the uReport
 --------------------------------------
 If the `'IncludeAuthData'` parameter is not defined in
 `'/etc/libreport/plugins/ureport.conf'`, there is a default behavior of attaching
-`'auth'` object to the uReport. If some authentication method is used, the `'auth'`
-object is attached to the uReport otherwise it isn't.
+`'auth'` object to the uReport. If an authentication method is used, the `'auth'`
+object is attached to the uReport, otherwise it isn't.
 
-For better understanding there is a table which clarifies the issue.
+For better understanding see the table below.
 
 The `'IncludeAuthData'` is not defined in the conf file.
 
