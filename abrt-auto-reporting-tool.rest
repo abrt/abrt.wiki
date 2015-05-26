@@ -18,6 +18,7 @@ parameters. `abrt-auto-reporting` gets the current value from
 *Example:*
 
     $ abrt-auto-reporting
+
     disabled
 
 In this case the auto reporting is disabled. It means user have to report the
