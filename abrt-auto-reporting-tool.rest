@@ -15,7 +15,7 @@ To get current setting of the auto reporting use `abrt-auto-reporting` without
 parameters. `abrt-auto-reporting` gets the current value from
 `/etc/abrt/abrt.conf` (key value parameter `'AutoreportingEnabled'`).
 
-Example:
+*Example:*
 
     $ abrt-auto-reporting
     disabled
