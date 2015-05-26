@@ -146,7 +146,7 @@ org.freedesktop.Problems.Entry
       problem duphash
 
     reports
-      a{ss} Title, URL
+      a(sa{sv}) Title : { (URL,MSG,BTHASH) : string }
 
     resolution
       (not-reportable) - Tainted kernel, invalid path
@@ -175,15 +175,11 @@ org.freedesktop.Problems.Entry
     elements
       list of all element names
 
-  - method *GetTextElements(TEXT)*
+  - method *ReadElements(in array of strings, in flags, out array of Variants)*
 
-  - method *OpenElements(TEXT)*
+  - method *SaveElements(in dictionary of string:Variant entries)*
 
-  - method *SaveTextElements()*
-
-  - method *SaveElements()*
-
-  - method *RemoveElements()*
+  - method *RemoveElements(in array of strings)*
 
   - signal *Changed*
     - what happened - deleted, changed owner, changed data
