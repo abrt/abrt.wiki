@@ -43,10 +43,10 @@ Set or modify an authentication method for the reporting
 --------------------------------------------------------
 There are several optional authentication:
 
-* **Anonymous reporting**
-No authentication is used. Turns the authentication off by clearing both
-`'SSLClientAuth'` and `'HTTPAuth`' configuration options in
-`/etc/libreport/plugins/ureport.conf`.
+Anonymous reporting
+    No authentication is used. Turns the authentication off by clearing both
+    `'SSLClientAuth'` and `'HTTPAuth`' configuration options in
+    `/etc/libreport/plugins/ureport.conf`.
 
 Example:
 
