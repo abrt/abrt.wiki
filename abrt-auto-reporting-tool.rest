@@ -72,6 +72,7 @@ RHTS credentials
 ```
     # abrt-auto-reporting --username USERNAME --password PASSWORD
 ```
+
 The example above turns HTTP Authentication on by setting `'HTTPAuth'`
 configuration option to **rhts-credentials** in `/etc/libreport/plugins/ureport.conf`
 and storing `USERNAME` and `PASSWORD` in `/etc/libreport/plugins/rhtsupport.conf`
@@ -88,6 +89,7 @@ RHSM
 ```
     # abrt-auto-reporting --certificate rhsm
 ```
+
 It turns on the authentication by rhsm consumer certificate and also turns
 the HTTP Authentication off, because these methods cannot be used together.
 
@@ -100,6 +102,7 @@ Puppet
 ```
     # abrt-auto-reporting --certificate puppet
 ```
+
 Custom certificate
     The user can also use a custom certificate by defining the cert path and
     key path in parameter certificate. The cert and key has to be separate by
@@ -109,6 +112,7 @@ Custom certificate
 ```
     # abrt-auto-reporting --certificate /path/to/cert.pem:/path/to/key.pem
 ```
+
 In the example above the client starts using cert `/path/to/cert.pem` and
 key `/path/to/key.pem`. This turns the HTTP Authentication off.
 
