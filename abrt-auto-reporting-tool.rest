@@ -16,11 +16,10 @@ parameters. `abrt-auto-reporting` gets the current value from
 `/etc/abrt/abrt.conf` (key value parameter `'AutoreportingEnabled'`).
 
 *Example:*
-
+```
     $ abrt-auto-reporting
-
     disabled
-
+```
 In this case the auto reporting is disabled. It means user have to report the
 detect problems manually.
 In the case the auto reporting is enabled ABRT uploads an uReport which was
