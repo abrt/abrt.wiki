@@ -81,7 +81,7 @@ the HTTP Authentication off, because these methods cannot be used together.
 Puppet
     Puppet certificate is used. The tool gets the certificate by running
     `puppet config print hostcert` and key by running `puppet config print
-    hostprivkey`. This also turns the SSL Client Authentication off.
+    hostprivkey`. This also turns the HTTP Authentication off.
 
 *Example:*
 
@@ -97,7 +97,7 @@ Custom certificate
     # abrt-auto-reporting --certificate /path/to/cert.pem:/path/to/key.pem
 
 In the example above the client starts using cert `/path/to/cert.pem` and
-key `/path/to/key.pem`. This turns the SSL Client Authentication off.
+key `/path/to/key.pem`. This turns the HTTP Authentication off.
 
 What URL is used to uReport server
 ----------------------------------
