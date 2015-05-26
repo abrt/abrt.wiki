@@ -25,14 +25,24 @@ detect problems manually.
 In the case the auto reporting is enabled ABRT uploads an uReport which was
 generated for a detected problem immediately after the detection phase.
 
+To get full information about current setting of the auto reporting including authentication use parameter `-v`.
+
+*Example:*
+```
+    $ abrt-auto-reporting -v
+    enabled anonymous auto reporting
+```
+In the example above the auto reporting is enabled and not uses any authentication.
+
+
 To set or modify the auto reporting setting run `abrt-auto-reporting` with one
 parameter. Parameter `enabled | yes | 1 | on` turns the auto reporting on.
 Parameter `disabled | no | 0 | off` turns the auto reporting off.
 
 *Example:*
-
+```
     # abrt-auto-reporting enabled
-
+```
 The command from the example above turns the auto reporting on. You have to run
 the command as a root because it modifies the `/etc/abrt/abrt.conf`.
 
@@ -49,16 +59,16 @@ Anonymous reporting
     `/etc/libreport/plugins/ureport.conf`.
 
 *Example:*
-
+```
     # abrt-auto-reporting --anonymous
-
+```
 RHTS credentials
     In this case is used Red Hat Customer Portal credentials.
 
 *Example:*
-
+```
     # abrt-auto-reporting --username USERNAME --password PASSWORD
-
+```
 The example above turns HTTP Authentication on by setting `'HTTPAuth'`
 configuration option to **rhts-credentials** in `/etc/libreport/plugins/ureport.conf`
 and storing `USERNAME` and `PASSWORD` in `/etc/libreport/plugins/rhtsupport.conf`
@@ -72,9 +82,9 @@ RHSM
     The certificate are stored in `/etc/pki/consumer` by default.
 
 *Example:*
-
+```
     # abrt-auto-reporting --certificate rhsm
-
+```
 It turns on the authentication by rhsm consumer certificate and also turns
 the HTTP Authentication off, because these methods cannot be used together.
 
@@ -84,18 +94,18 @@ Puppet
     hostprivkey`. This also turns the HTTP Authentication off.
 
 *Example:*
-
+```
     # abrt-auto-reporting --certificate puppet
-
+```
 Custom certificate
     The user can also use a custom certificate by defining the cert path and
     key path in parameter certificate. The cert and key has to be separate by
     colon.
 
 *Example:*
-
+```
     # abrt-auto-reporting --certificate /path/to/cert.pem:/path/to/key.pem
-
+```
 In the example above the client starts using cert `/path/to/cert.pem` and
 key `/path/to/key.pem`. This turns the HTTP Authentication off.
 
