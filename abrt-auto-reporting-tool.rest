@@ -5,7 +5,7 @@ abrt-auto-reporting tool
 option values.
 
 We can divide the tool functionality into three parts. The first one is about getting current configuration of the auto reporting. The second one is related to
-enabling and disabling auto reporting and the second one is about authentication of the
+enabling and disabling auto reporting and the third one is about authentication of the
 reports.
 
 Get current auto reporting configuration
@@ -20,8 +20,8 @@ parameters. `abrt-auto-reporting` gets the current value from
     $ abrt-auto-reporting
     disabled
 ```
-In this case the auto reporting is disabled. It means user have to report the
-detect problems manually.
+In this case the auto reporting is disabled. It means the user has to report the
+detected problems manually.
 In the case the auto reporting is enabled ABRT uploads an uReport which was
 generated for a detected problem immediately after the detection phase.
 
