@@ -64,6 +64,7 @@ Anonymous reporting
 ```
     # abrt-auto-reporting --anonymous
 ```
+
 RHTS credentials
     In this case is used Red Hat Customer Portal credentials.
 
