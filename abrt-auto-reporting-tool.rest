@@ -29,7 +29,7 @@ To set or modify the auto reporting setting run `abrt-auto-reporting` with one
 parameter. Parameter `enabled | yes | 1 | on` turns the auto reporting on.
 Parameter `disabled | no | 0 | off` turns the auto reporting off.
 
-Example:
+*Example:*
 
     # abrt-auto-reporting enabled
 
@@ -48,14 +48,14 @@ Anonymous reporting
     `'SSLClientAuth'` and `'HTTPAuth`' configuration options in
     `/etc/libreport/plugins/ureport.conf`.
 
-Example:
+*Example:*
 
     # abrt-auto-reporting --anonymous
 
 RHTS credentials
     In this case is used Red Hat Customer Portal credentials.
 
-Example:
+*Example:*
 
     # abrt-auto-reporting --username USERNAME --password PASSWORD
 
@@ -71,7 +71,7 @@ RHSM
     `/etc/rhsm/rhsm.conf` (key value parametr `'consumerCertDir'`).
     The certificate are stored in `/etc/pki/consumer` by default.
 
-Example:
+*Example:*
 
     # abrt-auto-reporting --certificate rhsm
 
@@ -83,7 +83,7 @@ Puppet
     `puppet config print hostcert` and key by running `puppet config print
     hostprivkey`. This also turns the SSL Client Authentication off.
 
-Example:
+*Example:*
 
     # abrt-auto-reporting --certificate puppet
 
@@ -92,7 +92,7 @@ Custom certificate
     key path in parameter certificate. The cert and key has to be separate by
     colon.
 
-Example:
+*Example:*
 
     # abrt-auto-reporting --certificate /path/to/cert.pem:/path/to/key.pem
 
