@@ -44,7 +44,6 @@ Set or modify an authentication method for the reporting
 There are several optional authentication:
 
 * **Anonymous reporting**
-
 No authentication is used. Turns the authentication off by clearing both
 `'SSLClientAuth'` and `'HTTPAuth`' configuration options in
 `/etc/libreport/plugins/ureport.conf`.
@@ -54,7 +53,6 @@ Example:
     # abrt-auto-reporting --anonymous
 
 * **RHTS credentials**
-
 In this case is used Red Hat Customer Portal credentials.
 
 Example:
@@ -68,7 +66,6 @@ Also turns the SSL Client Authentication off, because these methods cannot be
 used together.
 
 * **RHSM**
-
 RH subscription management consumer certificate is used for
 authentication. A path where the consumer certificate stored in
 `/etc/rhsm/rhsm.conf` (key value parametr `'consumerCertDir'`).
@@ -82,7 +79,6 @@ It turns on the authentication by rhsm consumer certificate and also turns
 the HTTP Authentication off, because these methods cannot be used together.
 
 * **Puppet**
-
 Puppet certificate is used. The tool gets the certificate by running
 `puppet config print hostcert` and key by running `puppet config print
 hostprivkey`. This also turns the SSL Client Authentication off.
@@ -92,7 +88,6 @@ Example:
     # abrt-auto-reporting --certificate puppet
 
 * **Custom certificate**
-
 The user can also use a custom certificate by defining the cert path and
 key path in parameter certificate. The cert and key has to be separate by
 colon.
