@@ -4,12 +4,12 @@ abrt-auto-reporting tool
 `abrt-auto-reporting` tool is used to get or modify the automatic reporting
 option values.
 
-We can divide the tool functionality into two parts. The first is related to
-auto reporting itself and the second one is about authentication of the
+We can divide the tool functionality into three parts. The first one is about getting current configuration of the auto reporting. The second one is related to
+enabling and disabling auto reporting and the second one is about authentication of the
 reports.
 
-Get, enable or disable the auto reporting
------------------------------------------
+Get current auto reporting configuration
+----------------------------------------
 
 To get current setting of the auto reporting use `abrt-auto-reporting` without
 parameters. `abrt-auto-reporting` gets the current value from
@@ -34,6 +34,8 @@ To get full information about current setting of the auto reporting including au
 ```
 In the example above the auto reporting is enabled and not uses any authentication.
 
+Enable or disable the auto reporting
+------------------------------------
 
 To set or modify the auto reporting setting run `abrt-auto-reporting` with one
 parameter. Parameter `enabled | yes | 1 | on` turns the auto reporting on.
