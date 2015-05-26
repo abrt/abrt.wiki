@@ -48,8 +48,7 @@ Anonymous reporting
     `'SSLClientAuth'` and `'HTTPAuth`' configuration options in
     `/etc/libreport/plugins/ureport.conf`.
 
-Example:
-
+    Example:
     # abrt-auto-reporting --anonymous
 
 * **RHTS credentials**
