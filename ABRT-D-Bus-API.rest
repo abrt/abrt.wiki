@@ -26,6 +26,8 @@ Goals
 Policy
 ------
 1. Avoid too many D-Bus round trips (use SIMD approach).
+2. Define the API extendable (return/accept the dictionary of variables).
+3. Do not force users to parse data.
 
 Current API Consumers
 ---------------------
