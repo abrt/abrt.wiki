@@ -11,16 +11,15 @@ pstore
   * https://www.kernel.org/doc/htmldocs/device-drivers/API-kmsg-dump-get-buffer.html
 - only last 8KiB of kmsg buffer is dumped to pstore by default (last because `kmsg_dump_get_buffer()` reads the buffer from the end)
 - known pstores:
-  * efi - UEFI NVRAM
-  * nvram - PPC NVRAM
-  * erst - APEI ERST - ACPI v4.0
-  * ramoops - built-in driver for storing in persistent RAM
+ * efi - UEFI NVRAM
+ * nvram - PPC NVRAM
+ * erst - APEI ERST - ACPI v4.0
+ * ramoops - built-in driver for storing in persistent RAM
 
 pstore file names
 ------------------
 
 Inodes for pstore records are created in `fs/pstore/inode.c : pstore_mkfile()`. The second argument (%s) of the pritnf format is pstore name (efi, nvram, erst, ramoops):
-
  * PSTORE_TYPE_DMESG
   - "dmesg-%s-%lld%s"
   - kmsg_dump - oops/panic/..
