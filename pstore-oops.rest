@@ -84,14 +84,14 @@ efi-pstore
 
 ABRT
 ----
-ABRT is capable of detecting and reporting Kernel oopses in pstore ("dmesg-" files). At first step the kmsg buffer is reconstructed - the files are joined in descending order - and then ABRT processes the buffer as a regular dmes file (abrt-dump-oops).
+ABRT is capable of detecting and reporting Kernel oopses in pstore ("dmesg-*" files). At first step the kmsg buffer is reconstructed - the files are joined in descending order - and then ABRT processes the buffer as a regular dmesg file (``abrt-dump-oops``).
 
 /usr/bin/abrt-merge-pstoreoops
-  reconstructst the kmsg buffer
+  reconstructs the kmsg buffer from pstore files
 
 /usr/sbin/abrt-harvest-pstoreoops
-  calls abrt-merge-pstoreoops and passes its output to abrt-dump-oops
+  runs ``abrt-merge-pstoreoops`` and passes its output to abrt-dump-oops
    
 /usr/lib/systemd/system/abrt-pstoreoops.service
-  runs abrt-harvest-pstoreoops at system start-up
+  runs ``abrt-harvest-pstoreoops`` at system start-up
  
