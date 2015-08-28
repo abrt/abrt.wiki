@@ -96,5 +96,5 @@ ABRT is capable of detecting and reporting Kernel oopses in pstore ("dmesg-*" fi
   runs ``abrt-harvest-pstoreoops`` at system start-up
 
 If you want to play with the implementation but you do not have any pstore file, you can use these example files from the ABRT testsuite (pstore-harvest):
-* https://github.com/abrt/abrt/blob/master/tests/runtests/pstoreoops-harvest/dmesg-efi-1
-* https://github.com/abrt/abrt/blob/master/tests/runtests/pstoreoops-harvest/dmesg-efi-2
+ * https://github.com/abrt/abrt/blob/master/tests/runtests/pstoreoops-harvest/dmesg-efi-1
+ * https://github.com/abrt/abrt/blob/master/tests/runtests/pstoreoops-harvest/dmesg-efi-2
