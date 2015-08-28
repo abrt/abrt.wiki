@@ -89,7 +89,7 @@ ABRT is capable of detecting and reporting Kernel oopses in pstore ("dmesg-" fil
 /usr/bin/abrt-merge-pstoreoops
   reconstructst the kmsg buffer
 
-/usr/bin/abrt-harvest-pstoreoops
+/usr/sbin/abrt-harvest-pstoreoops
   calls abrt-merge-pstoreoops and passes its output to abrt-dump-oops
    
 /usr/lib/systemd/system/abrt-pstoreoops.service
