@@ -283,15 +283,15 @@ org.freedesktop.problems.ReportClient
     - ExcludedElements property
 
   Signals
-    - Ask(message, Prompt path)
-    - AskYesNo(message, Prompt path)
-    - AskYesNoYesforever(message, Prompt path)
-    - AskPassword(message, Prompt path)
+    - Prompt(message, Prompt path, int prompt_flags)
     - Alert(message)
     - Progress(message)
     - Finished(type = {event | process})
 
 org.freedesktop.problems.Prompt
+  Properties
+    - Flags (ASK, AKS_YES_NO, ASK_PASSWORD, ...)
+
   Methods
     - Dismiss()
     - Reply(variant)
