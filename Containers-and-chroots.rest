@@ -1,4 +1,4 @@
-ABRT has to learn how to handle crashes of containerized and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also need to have information about container image and "... please help us ...".
+ABRT has to learn how to handle crashes of containerized and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also needs to have information about container image and "... please help us ...".
 
 What ABRT additional info shall provide in its problem reports
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
