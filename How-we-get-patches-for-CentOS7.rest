@@ -1,5 +1,6 @@
 How we get patches for CentOS7
 ==============================
+This wiki page describes how we create ABRT's and libreport's patches for CentOS7.
 
 There are two branches on libreport and ABRT repository: ``rhel7`` and ``centos7``.
 On ``rhel7`` branch is actual version of either ABRT or libreport for RHEL7 and the same is in ``centos7`` branch for CentOS7.
@@ -15,12 +16,14 @@ After all is done, we just create patches from ``centos7`` branch by running fol
 ```
 git format-patch $LAST_RHEL7_COMMIT -N --start-number 1000 --topo-order
 ```
-Now, we follows steps described in the following page:
+Then follow the steps described in the following page:
 https://wiki.centos.org/Sources
 
-For ``ABRT`` it is like follows:
-1. clone ABRT CentOS repository and get sources
+For example for ``ABRT`` we do it like it is described below:
+
+1. clone ABRT CentOS7 git repository and get sources
 ```
+$ cd ~
 $ git clone  https://git.centos.org/git/centos-git-common.git
 $ git clone  https://git.centos.org/git/rpms/abrt.git
 $ cd abrt
@@ -49,7 +52,7 @@ $ git add SPECS/abrt.spec
 $ git add SOURCES/0001-patch-name [SOURCES/0002-patch-name]
 $ git commit -s
 ```
-6. generate path from CentOS repository and emailed it to the centos-devel list as attachments
+6. generate patch from CentOS git repository and emailed it to the centos-devel list as attachment
 ```
 $ git format-patch HEAD~
 ```
