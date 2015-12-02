@@ -1,0 +1,38 @@
+How we get patches for CentOS7
+==============================
+
+There are two branches on libreport and ABRT repository: ``rhel7`` and ``centos7``.
+On ``rhel7`` branch is actual version of either ABRT or libreport for RHEL7 and the same is in ``centos7`` branch for CentOS7.
+
+When the new RHEL is released, we just rebase the ``centos7`` branch by running following command:
+```
+$ git rebase rhel7 centos7
+```
+The changes which were made in RHEL7 are now reflected in ``centos7`` branch.
+If it is necessary, we add additional patches for ``centos7`` branch to ensure right functionality on CentOS7.
+
+After all is done, we just create patches from ``centos7`` branch by running following command:
+```
+git format-patch $LAST_RHEL7_COMMIT -N --start-number 1000 --topo-order
+```
+Now, we follows steps described in the following page:
+https://wiki.centos.org/Sources
+
+For ``ABRT`` it is like follows:
+```
+$ git clone  https://git.centos.org/git/centos-git-common.git
+$ git clone  https://git.centos.org/git/rpms/abrt.git
+$ cd abrt
+$ git checkout c7
+$ 
+```
+2. 
+1. Copy all generated patches form ``centos7`` branch to the CentOS7 cloned repository into SOURCE directory.
+2. manually modify spec file:
+
+- add generated patches (Patch0001: 0001-patch-name)
+- reflect changes from patches related to spec file (this patches are prefixed by ``spec``)
+- increase release number
+- add information to changelog
+
+
