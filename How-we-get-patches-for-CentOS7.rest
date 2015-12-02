@@ -19,20 +19,37 @@ Now, we follows steps described in the following page:
 https://wiki.centos.org/Sources
 
 For ``ABRT`` it is like follows:
+1. clone ABRT CentOS repository and get sources
 ```
 $ git clone  https://git.centos.org/git/centos-git-common.git
 $ git clone  https://git.centos.org/git/rpms/abrt.git
 $ cd abrt
 $ git checkout c7
-$ 
+$ ~/centos-git-common/get_sources.sh
 ```
-2. 
-1. Copy all generated patches form ``centos7`` branch to the CentOS7 cloned repository into SOURCE directory.
-2. manually modify spec file:
+2. Copy all generated patches form ABRT's ``centos7`` branch to the CentOS7 cloned repository into SOURCE directory.
+3. manually modify spec file:
 
-- add generated patches (Patch0001: 0001-patch-name)
-- reflect changes from patches related to spec file (this patches are prefixed by ``spec``)
+- add generated patches (Patch0001: 0001-patch-name etc.)
+- reflect changes from patches related to spec file (this patches are prefixed by ``spec``) and remove these patches, because the changes were reflected manually
 - increase release number
-- add information to changelog
+- add information into changelog
 
-
+4. Build the rpms from modified CentOS repository
+```
+$ rpmbuild --nodeps --define "%_topdir `pwd`" -bs SPECS/abrt.spec
+# if that works, 
+$ rpmbuild --define "%_topdir `pwd`" -ba SPECS/abrt.spec
+```
+5. create commit in ABRT's CentOS branch
+```
+# add spec file
+$ git add SPECS/abrt.spec
+# add the new patches
+$ git add SOURCES/0001-patch-name [SOURCES/0002-patch-name]
+$ git commit -s
+```
+6. generate path from CentOS repository and emailed it to the centos-devel list as attachments
+```
+$ git format-patch HEAD~
+```
