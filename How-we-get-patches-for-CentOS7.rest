@@ -14,7 +14,7 @@ If it is necessary, we add additional patches for ``centos7`` branch to ensure r
 
 After all is done, we just create patches from ``centos7`` branch by running following command:
 ```
-git format-patch $LAST_RHEL7_COMMIT -N --start-number 1000 --topo-order
+git format-patch $LATEST_RHEL7_RELEASE -N --start-number 1000 --topo-order
 ```
 Then follow the steps described in the following page:
 https://wiki.centos.org/Sources
