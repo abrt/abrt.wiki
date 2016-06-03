@@ -1,0 +1,12 @@
+This page describes the channels which ABRT uses to notify users about problems detected on their local machines.
+
+Lets begin with the very high-level description of ABRT workflow:
+
+1. ABRT addon detects a problem and reports it to ABRT daemon
+2. ABRT daemon processes the problem
+3. Users should take an action
+
+In every step we need a different style of notifications, because those messages has different target audience:
+1. On this level ABRT doesn't know what the problem is about, so ABRT a simple short error message in syslog should be enough.
+2. At this moment ABRT can should write a message about the problem to system logs. However, the problem does not necessary needs immediate users action.
+3. ABRT tools must identify problems that requires a users action and must try to attract user's attention.
