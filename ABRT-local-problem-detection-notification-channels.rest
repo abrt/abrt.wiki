@@ -13,6 +13,7 @@ In every step we need a different style of notifications, because those messages
 3. ABRT tools must identify problems that requires a users action and must try to attract user's attention.
 
 Where should the messages land and who should be responsible for issuing them:
+
 1. syslog is the best place for short low level messages. All the ABRT addons should print out those message on its own.
 2. These message should be a bit more verbose and can include information about potential solutions. The content of these message will composed of problem data, hence, ABRT itself should be responsible for this kind of messaging.
 3. On this level, we are talking about integration int Desktop Environments. ABRT must ensure there is a way for such a high level tools to be notified about new problems.
