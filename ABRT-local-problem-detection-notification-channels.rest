@@ -10,11 +10,28 @@ In every step we need a different style of notifications, because those messages
 
 1. On this level ABRT doesn't know what the problem is about, so ABRT a simple short error message in syslog should be enough.
 2. At this moment ABRT can should write a message about the problem to system logs. However, the problem does not necessary needs immediate users action.
-3. ABRT tools must identify problems that requires a users action and must try to attract user's attention.
+3. ABRT tools must identify problems that requires a users action and must try to attract user's attention and show users valuable, easy to get problem description.
 
 Where should the messages land and who should be responsible for issuing them:
 
 1. syslog is the best place for short low level messages. All the ABRT addons should print out those message on its own.
-2. These message should be a bit more verbose and can include information about potential solutions. The content of these message will composed of problem data, hence, ABRT itself should be responsible for this kind of messaging.
+2. These message should be a bit more verbose and can include information about potential solutions, so the destination must support rich text. The content of these message will composed of problem data, hence, ABRT itself should be responsible for this kind of messaging. These message will be used by the 3rd level messaging tools. Suitable platforms are D-Bus, systemd-journal and e-mail.
 3. On this level, we are talking about integration int Desktop Environments. ABRT must ensure there is a way for such a high level tools to be notified about new problems.
+
+The description will continue with the 2nd level of message.
+
+D-Bus
+-----
+Emitting a D-Bus signal with a problem ID that can be used to download additional information should be enough. Developing a Python D-Bus signal consumer should be a matter of tens of code lines.
+
+e-mail
+------
+Notification e-mails should contain full description of the notified problem.
+
+systemd-journal
+---------------
+systemd-journal needs a special treating as it servers also as syslog. ABRT must ensure there will be no duplicate information written to the journal.
+
+
+
 
