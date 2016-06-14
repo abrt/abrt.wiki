@@ -30,8 +30,13 @@ Notification e-mails should contain full description of the notified problem.
 
 systemd-journal
 ---------------
-systemd-journal needs a special treating as it servers also as syslog. ABRT must ensure there will be no duplicate information written to the journal.
+systemd-journal needs a special treatment as it servers also as syslog. ABRT must ensure there will be no duplicate information written to the journal.
 
-
-
-
+CCpp - print stacktrace only if the coredump was not detected by systemd-coredump which prints the stacktrace on its own
+Kerneloops - never print stacktrace because Kernel oopses are read from systemd-journal
+Xorg - never print stacktrace because Xorg straces are read from systemd-journal
+VMCore - always print stacktrace
+Python - always print stacktrace
+Python3 - always print stacktrace
+Java - always print stacktrace
+Ruby - always print stacktrace
