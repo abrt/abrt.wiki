@@ -24,19 +24,45 @@ D-Bus
 -----
 Emitting a D-Bus signal with a problem ID that can be used to download additional information should be enough. Developing a Python D-Bus signal consumer should be a matter of tens of code lines.
 
+**Implementation**
+
+ABRT emits the org.freedesktop.problems.Crash D-Bus signal in the *abrt-action-notify* tool which is executed by the common handlers of *EVENT=notify* and *EVENT=notify-dup*.
+
 e-mail
 ------
 Notification e-mails should contain full description of the notified problem.
+
+**Implementation**
+
+ABRT sends the notyfication e-mail via the *reporter-mailx --notify-only* command which is executed by the common handlers of *EVENT=notify* and *EVENT=notify-dup*.
 
 systemd-journal
 ---------------
 systemd-journal needs a special treatment as it servers also as syslog. ABRT must ensure there will be no duplicate information written to the journal.
 
-CCpp - print stacktrace only if the coredump was not detected by systemd-coredump which prints the stacktrace on its own
-Kerneloops - never print stacktrace because Kernel oopses are read from systemd-journal
-Xorg - never print stacktrace because Xorg straces are read from systemd-journal
-VMCore - always print stacktrace
-Python - always print stacktrace
-Python3 - always print stacktrace
-Java - always print stacktrace
-Ruby - always print stacktrace
+C/C++
+  print stacktrace only if the coredump was not detected by systemd-coredump which prints the stacktrace on its own
+
+Kerneloops
+  never print stacktrace because Kernel oopses are read from systemd-journal
+
+Xorg
+  never print stacktrace because Xorg straces are read from systemd-journal
+
+VMCore
+  always print stacktrace
+
+Python
+  always print stacktrace
+
+Python3
+ always print stacktrace
+
+Java
+  always print stacktrace
+
+Ruby
+  always print stacktrace
+
+**Implementation**
+TBD
