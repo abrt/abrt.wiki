@@ -65,4 +65,5 @@ Ruby
   always print stacktrace
 
 **Implementation**
+
 `reporter-systemd-journal` crates new journald messages. `abrt-action-notify` executes *EVENT=report_systemd-journal*. If no such event is available, `abrt-action-notify` runs `reporter-systemd-journald` directly with sane defaults. Every ABRT addon that needs to issue a special message (all the problem types mentioned above) must define its own version of *EVENT=report_systemd-journal*.
