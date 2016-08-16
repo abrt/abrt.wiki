@@ -8,15 +8,19 @@ Lets begin with the very high-level description of ABRT workflow:
 
 In every step we need a different style of notifications, because those messages has different target audience:
 
-1. On this level ABRT doesn't know what the problem is about, so ABRT a simple short error message in syslog should be enough.
-2. At this moment ABRT can should write a message about the problem to system logs. However, the problem does not necessary needs immediate users action.
-3. ABRT tools must identify problems that requires a users action and must try to attract user's attention and show users valuable, easy to get problem description.
+1. On this level ABRT doesn't know what the problem is about, so a simple, short error message describing type of the detected error and some information about the process that experienced the error should be enough.
+
+2. At this moment ABRT must confirm that the error has been processed by ABRT with a message including details about the problem. The problem does not necessary needs immediate user action.
+
+3. ABRT tools must identify problems that requires a user action and must try to attract user's attention and show users valuable, easy to get problem description.
 
 Where should the messages land and who should be responsible for issuing them:
 
 1. syslog is the best place for short low level messages. All the ABRT addons should print out those message on its own.
-2. These message should be a bit more verbose and can include information about potential solutions, so the destination must support rich text. The content of these message will composed of problem data, hence, ABRT itself should be responsible for this kind of messaging. These message will be used by the 3rd level messaging tools. Suitable platforms are D-Bus, systemd-journal and e-mail.
-3. On this level, we are talking about integration int Desktop Environments. ABRT must ensure there is a way for such a high level tools to be notified about new problems.
+
+2. These message should be a bit more verbose and can include information about potential solutions, so the report destination must support rich text. The content of these message will be composed of problem data, hence, ABRT itself should be responsible for this kind of messaging. These message will be used by the 3rd level messaging tools. Suitable platforms are D-Bus, systemd-journal and e-mail.
+
+3. On this level, we are talking about integration into Desktop Environments. ABRT must ensure there is a way for such high level tools to be notified about new problem occurrences - these applications can consume contents of sytemd-journal or can be listening D-Bus signals.
 
 The description will continue with the 2nd level of messaging.
 
