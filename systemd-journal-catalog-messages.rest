@@ -240,10 +240,10 @@ Oct 07 13:17:57 dhcp-24-126.brq.redhat.com reporter-systemd-journal[28062]: Proc
 -- Uncaught exception java.lang.NullPointerException in method WontCatchNullPointerException.die_hard()
 --
 -- #1 java.lang.NullPointerException
--- #2 \u0009at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:30) [file:/usr/share/java/willcrash/willuncaught.jar]
--- #3 \u0009at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:33) [file:/usr/share/java/willcrash/willuncaught.jar]
--- #4 \u0009at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:33) [file:/usr/share/java/willcrash/willuncaught.jar]
--- #5 \u0009at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:33) [file:/usr/share/java/willcrash/willuncaught.jar]
+-- #2   at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:30) [file:/usr/share/java/willcrash/willuncaught.jar]
+-- #3   at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:33) [file:/usr/share/java/willcrash/willuncaught.jar]
+-- #4   at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:33) [file:/usr/share/java/willcrash/willuncaught.jar]
+-- #5   at WontCatchNullPointerException.die_hard(WontCatchNullPointerException.java:33) [file:/usr/share/java/willcrash/willuncaught.jar]
 --
 -- Use abrt command line tool for further analysis or reporting
 -- the problem to appropriate support site.
