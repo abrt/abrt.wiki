@@ -19,7 +19,7 @@
 +-----------------------------+-----------------------------------+
 
 C/C++
------
+=====
 ```
 -- 5ab0271ecf1941a2b89299716e880661
 Subject: ABRT has detected crash of @PROBLEM_EXE@
@@ -59,7 +59,7 @@ Oct 07 13:04:40 dhcp-24-126.brq.redhat.com reporter-systemd-journal[24175]: Proc
 ```
 
 Python
-------
+======
 ```
 -- b25955d7738d4db9a498a734620194ef
 Subject: ABRT has detected an uncaught exception of @PROBLEM_TYPE@ in @PROBLEM_EXE@
