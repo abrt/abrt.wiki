@@ -38,8 +38,6 @@ the problem to appropriate support site.
 **Example**
 ```
 Oct 07 13:04:40 dhcp-24-126.brq.redhat.com abrt-hook-ccpp[24117]: Process 24116 (will_segfault) of user 1000 killed by SIGSEGV - dumping core
-Oct 07 13:04:40 dhcp-24-126.brq.redhat.com dbus-daemon[690]: [system] Activating service name='org.freedesktop.problems' (using servicehelper)
-Oct 07 13:04:40 dhcp-24-126.brq.redhat.com dbus-daemon[690]: [system] Successfully activated service 'org.freedesktop.problems'
 Oct 07 13:04:40 dhcp-24-126.brq.redhat.com reporter-systemd-journal[24175]: Process 24116 (will_segfault) crashed in crash()
 -- Subject: ABRT has detected crash of 
 -- Defined-By: ABRT
