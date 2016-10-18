@@ -17,7 +17,7 @@ function dump
     ABRTD_EXE=$(readlink /proc/$ABRTD_PID/exe) || return 2                       
     test "/usr/sbin/abrtd" == "$ABRTD_EXE" || return 3                           
                                                                                  
-    nsenter -t ${ABRTD_PID} -m -u -i -n -p -C -r -w -Z \                         
+    nsenter -t ${ABRTD_PID} -m -u -i -n -p -C -r -w \                         
         /usr/libexec/abrt-hook-ccpp $1 $2 $3 $4 $5 $6 $7 $8 $9 || return 4       
 }                                                                                
                                                                                  
