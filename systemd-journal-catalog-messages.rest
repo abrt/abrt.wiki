@@ -39,7 +39,7 @@ the problem to appropriate support site.
 ```
 Oct 07 13:04:40 dhcp-24-126.brq.redhat.com abrt-hook-ccpp[24117]: Process 24116 (will_segfault) of user 1000 killed by SIGSEGV - dumping core
 Oct 07 13:04:40 dhcp-24-126.brq.redhat.com reporter-systemd-journal[24175]: Process 24116 (will_segfault) crashed in crash()
--- Subject: ABRT has detected crash of 
+-- Subject: ABRT has detected crash of will_segfault
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
 -- Documentation: man:abrt(1)
