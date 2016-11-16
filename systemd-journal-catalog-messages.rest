@@ -38,7 +38,7 @@ the problem to appropriate support site.
 **Example**
 ```
 Oct 07 13:04:40 dhcp-24-126.brq.redhat.com abrt-hook-ccpp[24117]: Process 24116 (will_segfault) of user 1000 killed by SIGSEGV - dumping core
-Oct 07 13:04:40 dhcp-24-126.brq.redhat.com reporter-systemd-journal[24175]: Process 24116 (will_segfault) crashed in crash()
+Oct 07 13:04:40 dhcp-24-126.brq.redhat.com abrt-notification[24175]: Process 24116 (will_segfault) crashed in crash()
 -- Subject: ABRT has detected crash of will_segfault
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
@@ -75,7 +75,7 @@ the problem to appropriate support site.
 
 **Example**
 ```
-Oct 07 13:05:52 dhcp-24-126.brq.redhat.com reporter-systemd-journal[24268]: Process 15214 (will_python_raise) of user 0 encountered an uncaught ZeroDivisionError exception
+Oct 07 13:05:52 dhcp-24-126.brq.redhat.com abrt-notification[24268]: Process 15214 (will_python_raise) of user 0 encountered an uncaught ZeroDivisionError exception
 -- Subject: ABRT has detected an uncaught exception of ZeroDivisionError in will_python_raise
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
@@ -110,7 +110,7 @@ the problem to appropriate support site.
 
 **Example**
 ```
-Oct 07 13:06:34 dhcp-24-126.brq.redhat.com reporter-systemd-journal[24316]: Process 18466 (will_python3_raise) of user 0 encountered an uncaught ZeroDivisionError exception
+Oct 07 13:06:34 dhcp-24-126.brq.redhat.com abrt-notification[24316]: Process 18466 (will_python3_raise) of user 0 encountered an uncaught ZeroDivisionError exception
 -- Subject: ABRT has detected an uncaught exception of ZeroDivisionError in will_python3_raise
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
@@ -141,7 +141,7 @@ the problem to appropriate support site.
 
 **Example**
 ```
-Oct 07 13:13:58 dhcp-24-126.brq.redhat.com reporter-systemd-journal[24948]: Display server Xorg crash in OsLookupColor()
+Oct 07 13:13:58 dhcp-24-126.brq.redhat.com abrt-notification[24948]: Display server Xorg crash in OsLookupColor()
 -- Subject: ABRT has detected crash of display server
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
@@ -171,7 +171,7 @@ the problem to appropriate support site.
 
 **Example**
 ```
-Oct 07 13:15:25 dhcp-24-126.brq.redhat.com reporter-systemd-journal[25910]: System encountered a fatal error in source_load()
+Oct 07 13:15:25 dhcp-24-126.brq.redhat.com abrt-notification[25910]: System encountered a fatal error in source_load()
 -- Subject: ABRT has detected a fatal system error
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
@@ -200,7 +200,7 @@ the problem to appropriate support site.
 
 **Example**
 ```
-Oct 07 13:16:35 dhcp-24-126.brq.redhat.com reporter-systemd-journal[27605]: System encountered a non-fatal error in __warn()
+Oct 07 13:16:35 dhcp-24-126.brq.redhat.com abrt-notification[27605]: System encountered a non-fatal error in __warn()
 -- Subject: ABRT has detected a non-fatal system error
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
@@ -231,7 +231,7 @@ the problem to appropriate support site.
 
 **Example**
 ```
-Oct 07 13:17:57 dhcp-24-126.brq.redhat.com reporter-systemd-journal[28062]: Process 18617 (willuncaught.jar) of user 0 encountered an uncaught $EXCEPTION_TYPE exception
+Oct 07 13:17:57 dhcp-24-126.brq.redhat.com abrt-notification[28062]: Process 18617 (willuncaught.jar) of user 0 encountered an uncaught $EXCEPTION_TYPE exception
 -- Subject: ABRT has detected an uncaught exception of $EXCEPTION_TYPE in willuncaught.jar
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
@@ -268,7 +268,7 @@ the problem to appropriate support site.
 
 **Example**
 ```
-Oct 07 13:18:39 dhcp-24-126.brq.redhat.com reporter-systemd-journal[28119]: Process 18902 (will_ruby_raise) of user 0 encountered an uncaught $EXCEPTION_TYPE exception
+Oct 07 13:18:39 dhcp-24-126.brq.redhat.com abrt-notification[28119]: Process 18902 (will_ruby_raise) of user 0 encountered an uncaught $EXCEPTION_TYPE exception
 -- Subject: ABRT has detected an uncaught exception of $EXCEPTION_TYPE in will_ruby_raise
 -- Defined-By: ABRT
 -- Support: https://bugzilla.redhat.com/
