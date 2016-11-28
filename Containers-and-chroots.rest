@@ -47,8 +47,8 @@ Cockpit module
   The module must be installed on a host - https://github.com/abrt/cockpit-abrt
 
 
-What ABRT additional info shall provide in its problem reports
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What information container related information ABRT reports include
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   namespaces
     list of process's namespaces compared to PID1's namespaces : ``default`` means same, ``own`` means different (see examples in the section "Technical notes")
 
@@ -76,7 +76,7 @@ What ABRT additional info shall provide in its problem reports
   mountinfo
     a copy of ``/proc/[pid]/mountinfo``
 
-The list of all elements collected by ABRT is available at: http://abrt.readthedocs.org/en/latest/design.html#elements-collected-by-abrt
+The full list of elements collected by ABRT is available at: http://abrt.readthedocs.org/en/latest/design.html#elements-collected-by-abrt
 
 How ABRT shall notify detected crashes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -92,7 +92,7 @@ for (p in problems.GetAllProblems())
 }
 ```
 
-The Cockpit "subsystem" must update its UI upon receiving Crash DBus signal which is emitted by ABRT for each detected crash (problem).
+The Cockpit "package" must update its UI upon receiving Crash DBus signal which is emitted by ABRT for each detected crash (problem).
 
 The delete statement should look like this:
 ```
