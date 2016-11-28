@@ -1,4 +1,4 @@
-ABRT has to learn how to handle crashes of containerized and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also needs to have information about container image and "... please help us ...".
+ABRT has to learn how to handle crashes of containerized (running in own namespace) and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also needs to have information about container image and you name it.
 
 What ABRT additional info shall provide in its problem reports
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -18,7 +18,7 @@ What ABRT additional info shall provide in its problem reports
     command line of the first non-containerized parent process of a crashed process : (eg ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra`` or ``/usr/bin/systemd-nspawn -M fa42456218bd4dce89e4915632eb593a -D /var/lib/mock/fedora-20-x86_64/root /bin/sh -i -l``) (note: was init_cmdline)
 
   container_id
-    the first column of ``docker ps`` output (``7e00595ea1c3``) - parsed from ``mountinfo``
+    the first column of ``docker ps`` output (``7e00595ea1c3``) - parsed from ``/proc/[pid]/mountinfo``
 
   container_image
     name of the image used to create a container (e.g. ``rhel7``)
@@ -34,7 +34,7 @@ The list of all elements collected by ABRT is available at: http://abrt.readthed
 
 How ABRT shall notify detected crashes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Another goal of ABRT's container efforts is to inform administrators about the detected problems. ABRT has to provide its own "subsystem" to **Cockpit Project**. It should not be hard because the detected problem data is already available on DBus, so adding support for ABRT to Cockipt is a matter of writing for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able to present the detected problems and allow users to delete them.
+Another goal of ABRT's container efforts is to inform administrators about the detected problems. ABRT has to provide its own "package" for **Cockpit Project**. It should not be hard because the detected problem data is already available on DBus, so adding support for ABRT to Cockipt is a matter of writing for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able to present the detected problems and allow users to delete them.
 
 ```
 problems = DBus.System(org.freedesktop.Problems, /org/freedesktop/problems, org.freedesktop.Problems);
@@ -58,49 +58,21 @@ Work in progress: https://github.com/abrt/cockpit-abrt/
 Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
 
 
-ABRT - Project Atomic
-~~~~~~~~~~~~~~~~~~~~~
-A new package called **abrt-atomic** has been created. The package pulls all necessary dependencies for the ABRT core_pattern helper:
-
-- augeas-libs
-- libreport
-- abrt-libs
-- abrt-addon-coredump-helper
-
-The abrt-atomic package has the following contents:
-
-/etc/abrt/plugins/CCpp_Atomic.conf
-  this file is an equivalent of */etc/abrt/plugins/CCpp.conf* but tuned for Atomic hosts, the package's post-install rpm scriptlet creates symlink */etc/abrt/plugins/CCpp.conf*
-
-/usr/lib/systemd/system/abrt-coredump-helper.service
-  this service sets ``/proc/sys/kernel/core_pattern`` to the desired value.
-
-Differences between CCpp.conf and CCpp_Atomic.conf:
-
-- **StandaloneHook** is set to *yes* in order to force the core_pattern helper to store core dump files even if abrtd is not running (on Workstation like setups the core_pattern helper doesn't store core dump in ``/var/tmp/abrt`` if abrtd isn't running, but creates a user core dump file according to the old ``/proc/sys/kernel/core_pattern``)
-- **SaveContainerizedPackageData** is set to *yes* to run *rpm -qf* in the crashed process's root at the time of crash (this may induce some delays to restarting of crashing processes, see Technical details below for more details)
-
-The core_pattern helper stores caught core dump files along with other collected information in sub-directories of ``/var/tmp/abrt`` which are named according to this pattern ``ccpp-$iso_date-$pid``. More details about the core_pattern helper can be found at: https://github.com/abrt/abrt/wiki/CCpp-plugin
-
-To allow the core_pattern helper to create ``/var/tmp/abr`` directory with correct SELinux labels this upstream commit https://github.com/fedora-selinux/selinux-policy/commit/9c8e65c58e276b9069c02f1ac938c47dca464d72 must be shipped with selinux-policy package.
-
-The problem directories created by the standalone hook will not be reportable by ABRT because the directories will miss some information created by *abrtd* immediately after the detection. This problem addresses the ABRT Docker image which runs *abrtd*.
-
 ABRT Docker image
 ~~~~~~~~~~~~~~~~~
 There is a couple of problems that we have to overcome in order to be able to make a Docker image for ABRT.
 
 /proc/sys/kernel/core_pattern
-  Kernel executes the core_pattern helper in host's namespaces, thus the core_pattern helper must be placed on host's file system (**abrt-atomic**).
+  Kernel executes the core_pattern helper in host's namespaces, thus the core_pattern helper must be available from host's file system.
 
-/var/run/abrtd.socket
-  This file is created by abrtd and the file is used by the ABRT problem hooks to send messages to abrtd (``-v /var/run:/var/run``).
+/var/run/abrt/abrtd.socket
+  This file is created by abrtd and the file is used by the ABRT problem hooks to send messages to abrtd (``-v /var/run/abrt:/var/run/bart``).
 
-/var/run/abrtd.pid
+/var/run/abrt/abrtd.pid
   This file is created by abrtd which stores there it's pid and the core_pattern helper uses that pid to check whether abrtd is running and can process new problem directories, thus the pid must be a global PID (``--pid=host``).  
 
-/var/tmp/abrt
-  abrtd recreates this directory every time it gets removed since the ABRT problem hooks cannot create the directory with the right context, thus an ABRT container has to have /var/tmp mapped to hots's /var/tmp (``-v /var/tmp:/var/tmp``).
+/var/spool/abrt
+  abrtd recreates this directory every time it gets removed since the ABRT problem hooks cannot create the directory with the right context, thus an ABRT container has to have /var/spool/abrt mapped to hots's /var/spool/abrt (``-v /var/spool/abrt:/var/tmp``).
 
 /var/lib/abrt
   ABRT Kernel oops plugin stores the last seen systemd-journal position in /var/lib/abrt/abrt-dump-journal-oops.state file and starts searching for kernel oopses from that position. This state file must be stored in a persistent storage (``-v /var/lib/abrt:/var/lib/abrt``).
