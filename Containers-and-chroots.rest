@@ -1,5 +1,52 @@
 ABRT has to learn how to handle crashes of containerized (running in own namespace) and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also needs to have information about container image and you name it.
 
+ABRT Docker image
+~~~~~~~~~~~~~~~~~
+There is a couple of problems that we have to overcome in order to be able to make a Docker image for ABRT.
+
+User space core dump files (C, C++, Go)
+  Kernel executes ``sysctl kernel.core_pattern`` in host's namespaces, thus the core_pattern helper must be available from host's file system. However, the core_pattern helper can be a tiny script making use of ``nseneter`` to run a command inside ABRT container.
+
+Uncaught Python, Java and Ruby exceptions
+  The relevant ABRT problem hooks must be installed in client containers (and on a host) because those hooks integrate themselves into the runtime. The hooks communicates with ``abrtd`` over the ``/var/run/abrt/abrtd.socket`` file which must be shared among all containers and the host (``-v /var/run/abrt/abrtd.socket:/var/run/abrt/abrtd.socket``).
+
+Kernel oopses
+  ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald (``-v /var/log:/var/log``).
+
+Kernel core dump (vmcore, kdump)
+  ABRT kernel oops addon checks the crash directory configured in the ``/etc/kdump.conf`` file. If the configuration file contains also file system, the addon handles it gracefully. Without file system specified, the tool must assume that the crash path is ``/host``  + ``the configured value``.
+
+/var/run/abrt/abrtd.pid
+  This file is created by abrtd which stores there it's pid and the core_pattern helper uses that pid to check whether abrtd is running and can process new problem directories, thus the pid must be a global PID (``--pid=host``).  
+
+/var/spool/abrt
+  abrtd recreates this directory every time it gets removed since the ABRT problem hooks cannot create the directory with the right context, thus an ABRT container has to have /var/spool/abrt mapped to hots's /var/spool/abrt, if persistence between restart is required (``-v /var/spool/abrt:/var/spool/abrt``).
+
+/var/lib/abrt
+  ABRT Kernel oops plugin stores the last seen systemd-journal position in /var/lib/abrt/abrt-dump-journal-oops.state file and starts searching for kernel oopses from that position. This state file must be stored in a persistent storage (``-v /var/lib/abrt:/var/lib/abrt``).
+
+mailx
+  ABRT sends an email to root every time it detects a crash but mailx fails with a strange error. (``yum install sendmail``, ``-v /var/spool:/var/spool``)
+
+DBus notifications
+  How can we export org.freedesktop.Problems service for Cockpit and other consumers?
+
+  * /etc/dbus-1/system.d/dbus-abrt.conf -> /host/etc/dbus-1/system.d/dbus-abrt.conf
+  * /usr/share/dbus-1/system-services/org.freedesktop.problems.service -> /host/usr/local/share/dbus-1/system-services/org.freedesktop.problems.service
+  * /usr/share/dbus-1/interfaces/org.freedesktop.Problems.xml (not needed)
+
+  abrt-dbus must be converted into a long running service because starting the service on demand does not work with containers  (now it exits after a few seconds of inactivity, solution ``abrt-dbus -t 4294967295``).
+
+RPM data
+  For security reasons, ABRT container cannot run **rpm --root $container_root -qf $crashed_binar** in containers. It could be possible to enter namespaces of the crashed process and run ``rpm`` there but we are not sure if it is worth it. The container can run it on host if the container is privileged and has mounted host's / to /host (``-v /:/host``).
+
+Signed rpm packages
+  ABRT verifies signature of rpm packages on non-container oriented setups by default (except Fedora Rawhide) and drops crashes of those which are not properly signed with the system rpm GPG keys. This allows ABRT to filter out crashes of packages not provided by OS provider which should not be reported to the default bug tracking system (Red Hat Bugzilla, CentOS Bug Tracker). Hence, the ABRT container either must use host's rpm GPG keys too or turn off this feature (``GPGKeysDir= /host/etc/pki/rpm-gpg`` | ``OpenGPGCheck = no`` | ``-e OPEN_GPG_CHECK=no``).
+
+Cockpit module
+  The module must be installed on a host - https://github.com/abrt/cockpit-abrt
+
+
 What ABRT additional info shall provide in its problem reports
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   namespaces
@@ -31,7 +78,6 @@ What ABRT additional info shall provide in its problem reports
 
 The list of all elements collected by ABRT is available at: http://abrt.readthedocs.org/en/latest/design.html#elements-collected-by-abrt
 
-
 How ABRT shall notify detected crashes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 Another goal of ABRT's container efforts is to inform administrators about the detected problems. ABRT has to provide its own "package" for **Cockpit Project**. It should not be hard because the detected problem data is already available on DBus, so adding support for ABRT to Cockipt is a matter of writing for loops in JavaScript. In the first step, ABRT Cockpit subsystem should be able to present the detected problems and allow users to delete them.
@@ -52,57 +98,9 @@ The delete statement should look like this:
 ```
 problems.DeleteProblem([p])
 ```
-
 Work in progress: https://github.com/abrt/cockpit-abrt/
 
-Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI/re01.html
-
-
-ABRT Docker image
-~~~~~~~~~~~~~~~~~
-There is a couple of problems that we have to overcome in order to be able to make a Docker image for ABRT.
-
-/proc/sys/kernel/core_pattern
-  Kernel executes the core_pattern helper in host's namespaces, thus the core_pattern helper must be available from host's file system.
-
-/var/run/abrt/abrtd.socket
-  This file is created by abrtd and the file is used by the ABRT problem hooks to send messages to abrtd (``-v /var/run/abrt:/var/run/bart``).
-
-/var/run/abrt/abrtd.pid
-  This file is created by abrtd which stores there it's pid and the core_pattern helper uses that pid to check whether abrtd is running and can process new problem directories, thus the pid must be a global PID (``--pid=host``).  
-
-/var/spool/abrt
-  abrtd recreates this directory every time it gets removed since the ABRT problem hooks cannot create the directory with the right context, thus an ABRT container has to have /var/spool/abrt mapped to hots's /var/spool/abrt (``-v /var/spool/abrt:/var/tmp``).
-
-/var/lib/abrt
-  ABRT Kernel oops plugin stores the last seen systemd-journal position in /var/lib/abrt/abrt-dump-journal-oops.state file and starts searching for kernel oopses from that position. This state file must be stored in a persistent storage (``-v /var/lib/abrt:/var/lib/abrt``).
-
-Signed rpm packages
-  ABRT verifies signature of rpm packages on non-container oriented setups by default (except Fedora Rawhide) and drops crashes of those which are not properly signed with the system rpm GPG keys. This allows ABRT to filter out crashes of packages not provided by OS provider which should not be reported to the default bug tracking system (Red Hat Bugzilla, CentOS Bug Tracker). Hence, the ABRT container either must use host's rpm GPG keys too or turn off this feature (``GPGKeysDir= /host/etc/pki/rpm-gpg`` | ``OpenGPGCheck = no`` | ``-e OPEN_GPG_CHECK=no``) (this has not yet been decided : 2015-03-13).
-
-mailx
-  ABRT sends an email to root every time it detects a crash but mailx fails with a strange error. (``yum install sendmail``, ``-v /var/spool:/var/spool``)
-
-DBus notifications
-  How can we export org.freedesktop.Problems service for Cockpit and other consumers?
-
-  * /etc/dbus-1/system.d/dbus-abrt.conf -> /host/etc/dbus-1/system.d/dbus-abrt.conf
-  * /usr/share/dbus-1/system-services/org.freedesktop.problems.service -> /host/usr/local/share/dbus-1/system-services/org.freedesktop.problems.service
-  * /usr/share/dbus-1/interfaces/org.freedesktop.Problems.xml (not needed)
-
-  abrt-dbus must be converted into a long running service (now it exits after a few seconds of inactivity, solution ``abrt-dbus -t 4294967295``).
-
-Kernel oopses
-  ABRT watches journald and tries to detect known strings, thus an ABRT container must have access to host's journald (``-v /var/log:/var/log``).
-
-Uncaught Python, Java and Ruby exceptions
-  The relevant ABRT problem hooks must be installed in client containers because those hooks integrate themselves into the runtime. **Shall we install the python hook on hosts from the container?**
-
-RPM data
-  An ABRT container cannot run **rpm -qf $crashed_binar** in containers but the container can run it on host if the container is privileged and has mounted host's / to /host (``-v /:/host``).
-
-Cockpit module
-  https://github.com/abrt/cockpit-abrt
+Problems DBus API documentation: https://jfilak.fedorapeople.org/ProblemsAPI2/re01.html
 
 Technical notes
 ~~~~~~~~~~~~~~~
@@ -193,4 +191,4 @@ user : unknown
 
 ABRT can get **CONTAINER ID** from ``mountinfo`` (update 2015-02-11: a containerized process has ``container_uuid`` environment variable set to **CONTAINER ID**, or ``HOSTNAME`` is set to a shorter version of **CONTAINER ID**) and call ``docker inspect $(container id)``. To get the package metadata, ABRT has to parse ``docker inspect`` output (JSON), get value of **Image** member and run ``docker run -i -t $(container_image) rpm -qf --qf "%{name} %{version} %{release} %{epoch} %{arch}" $(executable)``.
 
-Bad news! Docker containers do not use "init" process, so it seems that one docker container equals to one running process. Also taking into account the fact that a docker image is read-only (docker rollbacks all the changes made by processes when the container exits), ABRT must collect all information (including rpm package data) at crash time, otherwise some crucial information might get lost. The same apply for *systemd-nspawn* because its containers are *"volatile"* by default.
+Docker containers do not use "init" process, so it seems that one docker container equals to one running process. Also taking into account the fact that a docker image is read-only (docker rollbacks all the changes made by processes when the container exits), ABRT must collect all information (including rpm package data) at crash time, otherwise some crucial information might get lost. The same apply for *systemd-nspawn* because its containers are *"volatile"* by default.
