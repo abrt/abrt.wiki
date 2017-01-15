@@ -31,7 +31,7 @@ What container related information ABRT captures
   container_image
     name of the image used to create a container (e.g. ``rhel7``)
 
-  container_root
+  container_rootfs
     path to container's root file systems as seen from the host
 
   docker_introspect
