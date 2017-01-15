@@ -1,7 +1,7 @@
 ABRT has to learn how to handle crashes of containerized (running in own namespace) and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged applications, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also needs to have information about container image and probably lot of another information. Containers are still something new, thus still we are not sure what maintainers need to fix crashes in containers.
 
-What is container from ABRT point of view
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+What is container from ABRT's point of view
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 The current container technologies are based on usage of Linux namespaces. There are several namespace that a process can unshare and everyone can start a process in own namespaces. So use of own namespace does not classify a process as being containerized. However, all the current projects that claim that they provide "containers" requires own root file system. Hence we can limit containers to processes that have unshared mount namespace and have re-mounted root file system.
 
 Containerized problem processing workflow
