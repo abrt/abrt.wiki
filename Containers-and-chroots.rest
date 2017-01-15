@@ -1,5 +1,47 @@
 ABRT has to learn how to handle crashes of containerized (running in own namespace) and chrooted processes. The main goal is to provide maintainers/developers with as much information to reproduce the crash as possible. In the world of packaged application, the maintainers need package name + version, backtrace and few more information like environment variables or steps to reproduce. In the world of containers, the maintainer also needs to have information about container image and you name it.
 
+What is container
+~~~~~~~~~~~~~~~~~
+The current container technologies are based on usage of Linux namespaces. There are several namespace that a process can unshare and everyone can start a process in own namespaces. So use of own namespace does not classify a process as being containerized. However, all the current projects that claim that they provide "containers" requires own root file system. Hence we can limit containers to processes that have unshared mount namespace and have re-mounted root file system.
+
+Containerized problem processing workflow
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Processes in containers are regular processes for Linux kernel. The processes are just running with namespaceses different to PID 1's namespaceses. ABRT's task is to figure out if the process was containerized and capture as much information about the container as possible. The captured information will be used latter for post-mortem processing. The post-mortem processing includes gathering of information about the crashed program like version and vendor. For crashes of native programs that produce core dump files, post-mortem processing includes generation of backtrace. For being able to get the backtrace out from a core dump file, the debugging tools like GDB requires access to libraries, executables and debug information files. Save of the latter the required files live in the container's root. Hence another task for ABRT is to figure out where the container's root live on the host file system.
+
+What container related information ABRT captures
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  namespaces
+    list of process's namespaces compared to PID1's namespaces : ``default`` means same, ``own`` means different (see examples in the section "Technical notes")
+
+  global_pid
+    value of %P as passed by kernel to the core_pattern helper (see ``man core`` for more details)
+
+  container
+    value of ``container`` environment variable if exists
+
+  container_uuid
+    value of ``container_uuid`` environment variable if exists
+
+  container_cmdline
+    command line of the first non-containerized parent process of a crashed process : (eg ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra`` or ``/usr/bin/systemd-nspawn -M fa42456218bd4dce89e4915632eb593a -D /var/lib/mock/fedora-20-x86_64/root /bin/sh -i -l``) (note: was init_cmdline)
+
+  container_id
+    the first column of ``docker ps`` output (``7e00595ea1c3``) - parsed from ``/proc/[pid]/mountinfo``
+
+  container_image
+    name of the image used to create a container (e.g. ``rhel7``)
+
+  container_root
+    path to container's root file systems as seen from the host
+
+  docker_introspect
+    output of ``docker inspect $(container_id)`` 
+
+  mountinfo
+    a copy of ``/proc/[pid]/mountinfo``
+
+The full list of elements collected by ABRT is available at: http://abrt.readthedocs.org/en/latest/design.html#elements-collected-by-abrt
+
 ABRT Docker image
 ~~~~~~~~~~~~~~~~~
 There is a couple of problems that we have to overcome in order to be able to make a Docker image for ABRT.
@@ -47,36 +89,6 @@ Cockpit module
   The module must be installed on a host - https://github.com/abrt/cockpit-abrt
 
 
-What information container related information ABRT reports include
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-  namespaces
-    list of process's namespaces compared to PID1's namespaces : ``default`` means same, ``own`` means different (see examples in the section "Technical notes")
-
-  global_pid
-    value of %P as passed by kernel to the core_pattern helper (see ``man core`` for more details)
-
-  container
-    value of ``container`` environment variable if exists
-
-  container_uuid
-    value of ``container_uuid`` environment variable if exists
-
-  container_cmdline
-    command line of the first non-containerized parent process of a crashed process : (eg ``/usr/bin/docker -d --selinux-enabled --add-registry registry.access.redhat.com`` or ``lxc-attach -n my_fedodra`` or ``/usr/bin/systemd-nspawn -M fa42456218bd4dce89e4915632eb593a -D /var/lib/mock/fedora-20-x86_64/root /bin/sh -i -l``) (note: was init_cmdline)
-
-  container_id
-    the first column of ``docker ps`` output (``7e00595ea1c3``) - parsed from ``/proc/[pid]/mountinfo``
-
-  container_image
-    name of the image used to create a container (e.g. ``rhel7``)
-
-  docker_introspect
-    output of ``docker inspect $(container_id)`` 
-
-  mountinfo
-    a copy of ``/proc/[pid]/mountinfo``
-
-The full list of elements collected by ABRT is available at: http://abrt.readthedocs.org/en/latest/design.html#elements-collected-by-abrt
 
 How ABRT shall notify detected crashes
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
