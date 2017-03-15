@@ -30,3 +30,4 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 4. try scratch build in koji `$ koji build --scratch $FEDORA_VERSION $SRPM` (FEDORA_VERSION is for example `rawhide` or `f25`)
 5. push created commit into dist-git `$ fedpkg push`
 6. do a build `$ fedpkg build`
+7. submit update to bodhi `https://bodhi.fedoraproject.org/`
