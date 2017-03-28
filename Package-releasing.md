@@ -44,7 +44,7 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 2. build in https://copr.fedorainfracloud.org/groups/g/abrt/coprs/
 
 ## FAF internal
-1. change to your local faf internal clone
+1. cd to your local faf internal clone
 2. run merge-upstream.sh with 1 argument - path to your local faf clone,
    for example: `./merge-upstream.sh ../faf_UPSTREAM`
 3. check the diffs, edit if needed and close
