@@ -34,7 +34,7 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 
 # FAF
 ## create release
-1. Update CHANGLELOG.md - add new items to "Changed" and "Added" sections
+1. update CHANGLELOG.md - add new items to "Changed" and "Added" sections
 2. `./autogen.sh && ./configure`
 3. `make release-minor` or `make release-major` as needed
 4. `git push && git push --tags`
