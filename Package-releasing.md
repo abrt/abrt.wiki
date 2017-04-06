@@ -54,3 +54,32 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
    `UPSTREAM_FAF_PATH=../faf_UPSTREAM/ ./autogen.sh`
 6. `make srpm`
 7. go to your internal COPR and do a new build
+
+# Retrace Server
+## Create release in upstream
+
+1. `./autogen.sh`
+2. `make release-minor` or `make release-major`  or `make release-fix` as needed
+3. `git push && git push --tags`
+4. add blog post and link on google+
+
+## Create release in dist-git repository 
+1. `make srpm`
+2. _if you make release for the first time:_
+    _Clone the repository via `$ fedpkg clone retrace-server`._
+2. cd retrace-server
+3. `git pull`
+4. import `.srpm` you created in step 1. `fedpkg import <path_to_srpm>`
+5. check the specfile and edit if needed
+6. stage spec file `$ git add $SPECFILE` and create a new commit `$ git commit -s`
+7. try local build `$ fedpkg local`
+8. try scratch build in koji `$ koji build --scratch $FEDORA_VERSION $SRPM` (FEDORA_VERSION is for example `rawhide` or `f25`)
+9. push created commit into dist-git `$ fedpkg push`
+10. do a build `$ fedpkg build`
+11. repeat for all opsys's - `git checkout <opsys>` and repeat from step 3. (opsyses are el7, f26, f25 or whatever is currently supported)
+12. submit update to bodhi `https://bodhi.fedoraproject.org/`
+    1. log in
+    2. create -> New Update
+    3. fill 'Packages' and candidate builds should appear (one build for each opsys)
+    4. fill BZ's, Update notes and Final details
+    5. submit
