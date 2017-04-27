@@ -46,14 +46,10 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 
 ## FAF internal
 1. cd to your local faf internal clone
-2. run merge-upstream.sh with 1 argument - path to your local faf clone,
-   for example: `./merge-upstream.sh ../faf_UPSTREAM`
-3. check the diffs, edit if needed and close
-4. new commit will appear, do `git push`
-5. run autogen with, path to your faf clone set in UPSTREAM_FAF_PATH variable, for example
+2. run autogen with, path to your faf clone set in UPSTREAM_FAF_PATH variable, for example
    `UPSTREAM_FAF_PATH=../faf_UPSTREAM/ ./autogen.sh`
-6. `make srpm`
-7. go to your internal COPR and do a new build
+3. `make srpm`
+4. go to your internal COPR and do a new build
 
 # Retrace Server
 ## Create release in upstream
