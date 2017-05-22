@@ -15,6 +15,18 @@ The daemon and collection of tools handling crashes and monitoring logs for erro
 - [Target groups](https://github.com/abrt/abrt/wiki/ABRT-target-groups)
 - [Workflow](https://github.com/abrt/abrt/wiki/ABRT-workflow)  
 
-### For Developers
+### Development
 - [Configuration](https://github.com/abrt/abrt/wiki/Configuration)
+- [How we get patches for CentOS7](https://github.com/abrt/abrt/wiki/How-we-get-patches-for-CentOS7)
+- [Analysing core dump files of containerized process](https://github.com/abrt/abrt/wiki/Analysing-core-dump-files-of-containerized-process)
+- [Cpp plugin](https://github.com/abrt/abrt/wiki/CCpp-plugin)
+- [Package releasing](https://github.com/abrt/abrt/wiki/Package-releasing)
+- [pstore oops](https://github.com/abrt/abrt/wiki/pstore-oops)
+- [systemd journal catalog messages](https://github.com/abrt/abrt/wiki/systemd-journal-catalog-messages)
+- [Containers and chroots](https://github.com/abrt/abrt/wiki/Containers-and-chroots)
 
+### Other
+- [gnome abrt](https://github.com/abrt/abrt/wiki/gnome-abrt)
+- [GUI Shortened Reporting](https://github.com/abrt/abrt/wiki/GUI-Shortened-Reporting)
+- [Exploitability analysis](https://github.com/abrt/abrt/wiki/Exploitability-analysis)
+- [Providing additional information for bug reports](https://github.com/abrt/abrt/wiki/Providing-additional-information-for-bug-reports)
