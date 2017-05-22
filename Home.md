@@ -8,8 +8,7 @@ This tool shows errors (catched by ABRT) with severity in log. Every error can b
 [GitHub](https://github.com/cockpit-project/cockpit/wiki/Feature:-ABRT) 
  
 ## [Node Problem Detector](https://kubernetes.io/docs/tasks/debug-application-cluster/monitor-node-health/#node-problem-detector)
-Node Problem Detector is a daemon which runs on each node, detects problems in node and reports it to apiserver.  
-Here is used sub-daemon **AbrtAdaptor** for monitoring ABRT log messages and sending them further.  
+Node Problem Detector is a daemon which runs on each node, detects problems in node and reports it to apiserver. Node Problem Detector uses sub-daemon **AbrtAdaptor** for monitoring ABRT log messages and sending them further.  
 
 [GitHub](https://github.com/kubernetes/node-problem-detector#problem-daemon)
 # Content
