@@ -3,7 +3,7 @@ ABRT (Automatic Bug detection and Reporting Tool) is a set of tools to help user
 The daemon and collection of tools handling crashes and monitoring logs for errors. Takes care of storing and processing of the crashes caught by various hooks.
 ## [Cockpit Project](http://cockpit-project.org/)
 Cockpit is an interactive server admin interface, which helps administer the GNU / Linux server through a web browser.
-This tool shows errors (catched by ABRT) with severity in log. Every error can be reported via this tool. If error/bug is reported, Bugzilla will return a link with information about what cause a crash and if issue should be fixed in the new version.  
+This tool shows errors (catched by ABRT) with severity in log. Every error can be reported on this tool. If error/bug is reported, Bugzilla returns a link with information about what cause a crash and if issue should be fixed in the new version.  
 
 [GitHub](https://github.com/cockpit-project/cockpit/wiki/Feature:-ABRT) 
  
