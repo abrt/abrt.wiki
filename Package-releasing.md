@@ -51,6 +51,14 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 3. `make srpm`
 4. go to your internal COPR and do a new build
 
+## Docker image
+1. `cd docker`
+2. `make build`
+3. `docker login` login into your docker hub account
+4. `docker tag faf-image abrt/faf-image`
+5. `docker push abrt/faf-image`
+
+
 # Retrace Server
 ## Create release in upstream
 
