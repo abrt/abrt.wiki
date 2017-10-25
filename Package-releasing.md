@@ -55,8 +55,10 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 1. `cd docker`
 2. `make build`
 3. `docker login` login into your docker hub account
-4. `docker tag faf-image abrt/faf-image`
-5. `docker push abrt/faf-image`
+4. `docker tag faf-image abrt/faf-image:latest`
+5. `docker push abrt/faf-image:latest`
+6. `docker tag faf-image abrt/faf-image:<version>`
+7. `docker push abrt/faf-image:<version>`
 
 
 # Retrace Server
