@@ -61,6 +61,17 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 7. `docker push abrt/faf-image:<version>`
 8. In dockerhub edit tags (and point to correct dockerfile)
 
+## _Docker DB image_
+_Only release if some changes were either in base postgres image or in our image_
+1. `cd docker`
+2. `make build_db`
+3. `docker login` login into your docker hub account
+4. `docker tag postgres-semver abrt/postgres-semver:latest`
+5. `docker push abrt/postgres-semver:latest`
+6. `docker tag postgres-semver abrt/postgres-semver:<postgres_version>.<our_version>`
+7. `docker push abrt/postgres-semver:<postgres_version>.<our_version>`
+8. In dockerhub edit tags (and point to correct dockerfile)
+
 
 # Retrace Server
 ## Create release in upstream
