@@ -59,6 +59,7 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 5. `docker push abrt/faf-image:latest`
 6. `docker tag faf-image abrt/faf-image:<version>`
 7. `docker push abrt/faf-image:<version>`
+8. In dockerhub edit tags (and point to correct dockerfile)
 
 
 # Retrace Server
