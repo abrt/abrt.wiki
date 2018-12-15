@@ -15,22 +15,22 @@ The solution in this context means:
 
 ABRT consists of a daemon that monitors logs, system crashes and triggers
 events based on the type of crash.  Also provides desktop notification that
-popup at the time of a crash. The user can work with gnome-abrt, GUI that
+popup at the time of a crash. The user can work with gnome-abrt, a GUI that
 presents a list of crashes and available actions or abrt-cli, command line
 interface with similar functionality.
 
-For reporting user can select various reporting locations. Settings are
-available either in *gnome-abrt* under *Preferences* menu or in
+For reporting, the user can select various reporting locations. Settings are
+available either in *gnome-abrt* under *Preferences* menu or in the
 */etc/libreport/...* configuration files.
 
 Reporting an issue consists of gathering system information about a crash,
 package versions, snapshot of /proc and processing that report.  The collected
 data depends on the type of the problem and *can be customized per
-package/executable/library/version/etc.* Based on the configuration tool
+package/executable/library/version/etc.* Based on the configuration tool, it
 continues either by creating a microreport [1]_ and sending that microreport to
 an abrt server [2]_ that collects anonymous statistics about crash count, top
 issues for packages and release or by sending a full report to either a
-customer portal, local or remote storage or bugzilla.  User is then presented
+customer portal, local or remote storage or bugzilla.  The user is then presented
 with a link to the report based on the reporting mechanism e.g: kb article or
 bugzilla ticket url.
 
