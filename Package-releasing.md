@@ -85,7 +85,7 @@ _Only release if some changes were either in base postgres image or in our image
 1. `make srpm`
 2. _if you make release for the first time:_
     _Clone the repository via `$ fedpkg clone retrace-server`._
-2. cd retrace-server
+2. `cd retrace-server`
 3. `git pull`
 4. import `.srpm` you created in step 1. `fedpkg import <path_to_srpm>`
 5. check the specfile and edit if needed
