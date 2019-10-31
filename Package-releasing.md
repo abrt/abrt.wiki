@@ -38,7 +38,6 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 2. `./autogen.sh && ./configure`
 3. `make release-fix` or `make release-minor` or `make release-major` as needed
 4. `git push && git push --tags`
-5. add blog post and link on google+
 
 ## build in COPRs
 1. `make srpm`
