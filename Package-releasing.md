@@ -23,7 +23,6 @@ Example for a minor release:
 2. `$ git push origin master`
 3. `$ git push --tags origin master`
 
-
 # In dist-git repository 
 Clone the repository via `$ fedpkg clone $REPO_NAME`.
 
@@ -39,6 +38,8 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 5. push created commit into dist-git `$ fedpkg push`
 6. do a build `$ fedpkg build`
 7. submit update to bodhi `https://bodhi.fedoraproject.org/`
+
+___
 
 # abrt-server-info-page
 ## Create a new release in upstream
@@ -90,6 +91,8 @@ $ fedpkg cherry-pick XXYYZZ
 
 7. Create an update in [bodhi](https://bodhi.fedoraproject.org/updates/new).
 
+___
+
 # FAF
 ## create release
 1. update CHANGLELOG.md - add new items to "Changed" and "Added" sections
@@ -129,6 +132,7 @@ _Only release if some changes were either in base postgres image or in our image
 7. `docker push abrt/postgres-semver:<postgres_version>.<our_version>`
 8. In dockerhub edit tags (and point to correct dockerfile)
 
+___
 
 # Retrace Server
 ## Create release in upstream
