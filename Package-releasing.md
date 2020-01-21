@@ -1,3 +1,11 @@
+# Quick links:
+- [ABRT](#in-upstream-git-repository-httpsgithubcomabrt)
+- [ABRT Server Info Page](#abrt-server-info-page)
+- [FAF](#faf)
+- [retrace-server](#retrace-server)
+
+___
+
 # In upstream git repository (https://github.com/abrt)
 All following steps are automated by Makefile release-{major,minor,fix} targets.
 
@@ -31,6 +39,56 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 5. push created commit into dist-git `$ fedpkg push`
 6. do a build `$ fedpkg build`
 7. submit update to bodhi `https://bodhi.fedoraproject.org/`
+
+# abrt-server-info-page
+## Create a new release in upstream
+1. Tag a new release with `tito`.
+```
+$ tito tag NEW_TAG
+```
+
+2. Push the new release and tags to upstream.
+```
+$ git push NEW_TAG
+```
+
+3. Create a source archive for a new downstream release.
+```
+$ tito build --tgz
+```
+
+## Create new update in downstream
+1. Clone downstream repository with fedpkg.
+```
+$ fedpkg clone abrt-server-info-page
+$ cd abrt-server-info-page
+```
+
+2. Add new sources. (Taken from `/tmp/tito/abrt-server-info-page*.tar.gz`)
+```
+$ fedpkg new-sources abrt-server-info-page-NEW_TAG.tar.gz
+``` 
+
+3. Update spec file for the new release (Version, Release, Changelog, and other relevant changes.) 
+4. Try a scratch-build. (*not required)
+```
+$ fedpkg srpm
+$ fedpkg scratch-build --srpm abrt-server-info-page*.srpm
+```
+
+5. Push the changes and build new package.
+```
+$ fedpkg push
+$ fedpkg build
+```
+
+6. Cherry-pick the new-release commit to older Fedora/EPEL releases.
+```
+$ fedpkg switch-branch f30
+$ fedpkg cherry-pick XXYYZZ
+```
+
+7. Create an update in [bodhi](https://bodhi.fedoraproject.org/updates/new).
 
 # FAF
 ## create release
