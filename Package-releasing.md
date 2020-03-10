@@ -95,7 +95,7 @@ ___
 
 # FAF
 ## create release
-1. update CHANGLELOG.md - add new items to "Changed" and "Added" sections
+1. update CHANGLELOG.md - add new items in the `[Unreleased]` section under `Added`, `Changed` and `Removed`, as needed
 2. `./autogen.sh && ./configure`
 3. `make release-fix` or `make release-minor` or `make release-major` as needed
 4. `git push && git push --tags`
