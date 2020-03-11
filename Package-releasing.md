@@ -106,7 +106,7 @@ ___
 
 ## FAF internal
 1. cd to your local faf internal clone
-2. run autogen with, path to your faf clone set in UPSTREAM_FAF_PATH variable, for example
+2. run autogen with the path to your faf clone set in the UPSTREAM_FAF_PATH variable, for example
    `UPSTREAM_FAF_PATH=../faf_UPSTREAM/ ./autogen.sh`
 3. `make srpm`
 4. go to your internal COPR and do a new build
