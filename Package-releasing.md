@@ -105,11 +105,12 @@ ___
 2. build in https://copr.fedorainfracloud.org/groups/g/abrt/coprs/
 
 ## FAF internal
-1. cd to your local faf internal clone
-2. run autogen with the path to your faf clone set in the UPSTREAM_FAF_PATH variable, for example
+1. Make sure your faf clone HEAD is set to the latest release tag, e.g. `$ git checkout [version_number]`.
+2. `cd` to your local faf internal clone.
+3. Run autogen with the path to your faf clone set in the UPSTREAM_FAF_PATH variable, for example
    `UPSTREAM_FAF_PATH=../faf_UPSTREAM/ ./autogen.sh`
-3. `make srpm`
-4. go to your internal COPR and do a new build
+4. `make srpm`
+5. Go to your internal COPR under https://copr.devel.redhat.com/coprs/abrt/ and do a new build.
 
 ## Docker image
 1. `cd docker`
