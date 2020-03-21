@@ -1,7 +1,7 @@
 # Quick links:
 - [ABRT](#in-upstream-git-repository-httpsgithubcomabrt)
 - [ABRT Server Info Page](#abrt-server-info-page)
-- [FAF](#faf)
+- [FAF](https://github.com/abrt/faf/wiki/Release-Checklist)
 - [retrace-server](#retrace-server)
 
 ___
@@ -90,48 +90,6 @@ $ fedpkg cherry-pick XXYYZZ
 ```
 
 7. Create an update in [bodhi](https://bodhi.fedoraproject.org/updates/new).
-
-___
-
-# FAF
-## create release
-1. update CHANGLELOG.md - add new items in the `[Unreleased]` section under `Added`, `Changed` and `Removed`, as needed
-2. `./autogen.sh && ./configure`
-3. `make release-fix` or `make release-minor` or `make release-major` as needed
-4. `git push && git push --tags`
-
-## build in COPRs
-1. `make srpm`
-2. build in https://copr.fedorainfracloud.org/groups/g/abrt/coprs/
-
-## FAF internal
-1. Make sure your faf clone HEAD is set to the latest release tag, e.g. `$ git checkout [version_number]`.
-2. `cd` to your local faf internal clone.
-3. Run autogen with the path to your faf clone set in the UPSTREAM_FAF_PATH variable, for example
-   `UPSTREAM_FAF_PATH=../faf_UPSTREAM/ ./autogen.sh`
-4. `make srpm`
-5. Go to your internal COPR under https://copr.devel.redhat.com/coprs/abrt/ and do a new build.
-
-## Docker image
-1. `cd docker`
-2. `make build`
-3. `docker login` login into your docker hub account
-4. `docker tag faf-image abrt/faf-image:latest`
-5. `docker push abrt/faf-image:latest`
-6. `docker tag faf-image abrt/faf-image:<version>`
-7. `docker push abrt/faf-image:<version>`
-8. In dockerhub edit tags (and point to correct dockerfile)
-
-## _Docker DB image_
-_Only release if some changes were either in base postgres image or in our image_
-1. `cd docker`
-2. `make build_db`
-3. `docker login` login into your docker hub account
-4. `docker tag postgres-semver abrt/postgres-semver:latest`
-5. `docker push abrt/postgres-semver:latest`
-6. `docker tag postgres-semver abrt/postgres-semver:<postgres_version>.<our_version>`
-7. `docker push abrt/postgres-semver:<postgres_version>.<our_version>`
-8. In dockerhub edit tags (and point to correct dockerfile)
 
 ___
 
