@@ -29,7 +29,7 @@ Node Problem Detector is a daemon which runs on each node, detects problems in n
 - [How we get patches for CentOS7](https://github.com/abrt/abrt/wiki/How-we-get-patches-for-CentOS7)
 - [Analysing core dump files of containerized process](https://github.com/abrt/abrt/wiki/Analysing-core-dump-files-of-containerized-process)
 - [Cpp plugin](https://github.com/abrt/abrt/wiki/CCpp-plugin)
-- [Package releasing](https://github.com/abrt/abrt/wiki/Package-releasing)
+- [Release process](https://github.com/abrt/abrt/wiki/Release-Process)
 - [pstore oops](https://github.com/abrt/abrt/wiki/pstore-oops)
 - [systemd journal catalog messages](https://github.com/abrt/abrt/wiki/systemd-journal-catalog-messages)
 - [Containers and chroots](https://github.com/abrt/abrt/wiki/Containers-and-chroots)
