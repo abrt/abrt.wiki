@@ -6,7 +6,7 @@
 - [abrt-java-connector](https://github.com/abrt/abrt-java-connector/wiki/Release-Checklist)
 - [reportd](https://github.com/abrt/reportd/wiki/Release-Checklist)
 - [gnome-abrt](https://github.com/abrt/gnome-abrt/wiki/Release-Checklist)
-- [libreport] (https://github.com/abrt/libreport/wiki/Release-Checklist)
+- [libreport](https://github.com/abrt/libreport/wiki/Release-Checklist)
 
 ___
 
