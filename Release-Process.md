@@ -63,34 +63,11 @@ $ tito build --tgz
 ```
 
 ## Create new update in downstream
-1. Clone downstream repository with fedpkg.
-```
-$ fedpkg clone abrt-server-info-page
-$ cd abrt-server-info-page
-```
 
-2. Add new sources. (Taken from `/tmp/tito/abrt-server-info-page*.tar.gz`)
-```
-$ fedpkg new-sources abrt-server-info-page-NEW_TAG.tar.gz
-``` 
+1. Check content of `.tito/releasers.conf` and update name of current branches.
 
-3. Update spec file for the new release (Version, Release, Changelog, and other relevant changes.) 
-4. Try a scratch-build. (*not required)
-```
-$ fedpkg srpm
-$ fedpkg scratch-build --srpm abrt-server-info-page*.srpm
-```
+2. make sure you have Fedora kerberos ticket: `kinit FASNAME@FEDORAPROJECT.ORG`
 
-5. Push the changes and build new package.
-```
-$ fedpkg push
-$ fedpkg build
-```
+3. run: `tito release fedora-all`
 
-6. Cherry-pick the new-release commit to older Fedora/EPEL releases.
-```
-$ fedpkg switch-branch f30
-$ fedpkg cherry-pick XXYYZZ
-```
-
-7. Create an update in [bodhi](https://bodhi.fedoraproject.org/updates/new).
+4. Create an update in [bodhi](https://bodhi.fedoraproject.org/updates/new).
