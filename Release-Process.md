@@ -33,7 +33,7 @@ Clone the repository via `$ fedpkg clone $REPO_NAME`.
 1. add a new source file (you get the file from upstream repo) `$ fedpkg new-sources $UPSTREAM_SOURCE`
 2. modify spec file
     * change `Version` to the new one
-    * set `Release` to `1`
+    * set `Release` to `1%{?dist}`
     * address all changes which was done in upstream spec file from last release (specfile is not shipped by source file)
     * add a changelog entry
 3. stage spec file `$ git add $SPECFILE` and create a new commit `$ git commit -s`
