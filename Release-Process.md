@@ -7,6 +7,7 @@
 - [reportd](https://github.com/abrt/reportd/wiki/Release-Checklist)
 - [gnome-abrt](https://github.com/abrt/gnome-abrt/wiki/Release-Checklist)
 - [libreport](https://github.com/abrt/libreport/wiki/Release-Checklist)
+- [satyr](https://github.com/abrt/satyr/wiki/Release-Checklist)
 
 ___
 
