@@ -17,10 +17,10 @@ All following steps are automated by Makefile release-{major,minor,fix} targets.
 2. add a new entry into changelog in spec file
 3. create a release commit
 4. create git tag
-5. add a new entry into CHANGELOG.md
-
-Then you need to push the created commit and tag into git repository.
-
+5. add a new entry into `CHANGELOG.md`
+6. push the created commit and tag into git repository.
+7. go to https://github.com/abrt/abrt/releases, draft a new release using the most recent tag (the one that you just pushed) and attach `abrt-X.Y.Z.tar.gz` that was generated when you ran `make release-{major,minor,fix}`
+  
 Example for a minor release:
 
 1. `$ make release-minor`
