@@ -8,6 +8,7 @@
 - [gnome-abrt](https://github.com/abrt/gnome-abrt/wiki/Release-Checklist)
 - [libreport](https://github.com/abrt/libreport/wiki/Release-Checklist)
 - [satyr](https://github.com/abrt/satyr/wiki/Release-Checklist)
+- [will-crash](https://github.com/abrt/will-crash/wiki/Release-Checklist)
 
 ___
 
