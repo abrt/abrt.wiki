@@ -1,3 +1,7 @@
+# ABRT project dependency graph
+![](https://user-images.githubusercontent.com/2530884/109663151-14c3e900-7b6c-11eb-8939-9aa262435854.png)
+
+
 # Quick links:
 - [ABRT](#in-upstream-git-repository-httpsgithubcomabrt)
 - [ABRT Server Info Page](#abrt-server-info-page)
