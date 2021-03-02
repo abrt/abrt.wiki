@@ -1,5 +1,5 @@
 # ABRT project dependency graph
-![](https://user-images.githubusercontent.com/2530884/109663151-14c3e900-7b6c-11eb-8939-9aa262435854.png)
+![](https://user-images.githubusercontent.com/2530884/109667263-42129600-7b70-11eb-9dee-96a2fad7508a.png)
 
 
 # Quick links:
