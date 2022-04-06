@@ -4,8 +4,7 @@ Frequently Asked Questions
 Where does ABRT store the crashes?
 ----------------------------------
 
-- ``/var/tmp/abrt``
-- Prior to Fedora 18 these were stored in ``/var/spool/abrt``
+- ``/var/spool/abrt``
 
 What type of crashes can ABRT handle?
 -------------------------------------
@@ -25,14 +24,14 @@ What to do when ABRT is not able to catch the crash of my application?
   - abrtd
   - abrt-ccpp
 
-  ``$ service abrtd status && service abrt-ccpp status``
+  ``$ systemctl status abrtd && systemctl status abrt-journal-core``
 
 - If one of them is not running you can use the following command to
   restart both of them:
 
-  ``# service abrtd restart && service abrt-ccpp restart``
+  ``# systemctl restart abrtd && systemctl restart abrt-journal-core``
 
-- If above doesn't help check ``/var/log/messages`` for error logs.
+- If above doesn't help check ``journalctl -ex`` for error logs.
 
 - By default ABRT won't handle crashes produced by 3rd party
   (unpackaged) software, for this to work read `How to enable handling
@@ -59,7 +58,7 @@ How do I list crashes handled by ABRT?
 
 - Use either GUI application: ``$ gnome-abrt``
 
-- or command line tool: ``$ abrt-cli list``
+- or command line tool: ``$ abrt ls``
 
 What is uReport?
 ----------------
